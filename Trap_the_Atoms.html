@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trap the Atoms</title>
+<style>
+:root{--bg:#f3f5f7;--panel:#fff;--ink:#14202b;--mute:#52606d;--line:#d3dae0;--acc:#0b6e8a;--good:#1b7f4b;--warn:#b4531a;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--panel:#16212b;--ink:#e8eef3;--mute:#9fb0be;--line:#2b3a47;--acc:#5ccbe6;--good:#6fd69b;--warn:#f0a15f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141b;--panel:#16212b;--ink:#e8eef3;--mute:#9fb0be;--line:#2b3a47;--acc:#5ccbe6;--good:#6fd69b;--warn:#f0a15f;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:920px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px;max-width:62ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+canvas{width:100%;height:auto;aspect-ratio:1/1;display:block;border-radius:8px;background:#05090d}
+.ctl{margin-bottom:14px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{display:block;color:var(--mute);margin-top:2px}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font-size:1.35rem}
+.stat span{color:var(--mute);font-size:.85rem}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+#hint{min-height:3.2em;margin:0 0 12px;padding:8px 10px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
+#hint.bad{border-color:var(--warn)}#hint.ok{border-color:var(--good)}
+button{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#06202a}}
+button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.note{color:var(--mute);font-size:.85rem;margin-top:14px;max-width:70ch}
+#evt{min-height:1.6em;font-weight:600;color:var(--warn);margin:10px 0 0}
+.seg{display:flex;gap:8px;margin-bottom:14px}.seg button{flex:1}
+.seg button[aria-pressed="false"]{background:var(--panel);color:var(--ink);border-color:var(--line)}
+#end{display:none;margin-top:12px;padding:12px;border:2px solid var(--good);border-radius:10px}
+#end h2{font-size:1.1rem;margin:0 0 6px}#end p{margin:0 0 10px}
+</style>
+</head>
+<body>
+<main>
+<h1>Trap the Atoms</h1>
+<p class="sub" id="intro">You’re running a magneto-optical trap for rubidium atoms. Tune the laser and the magnetic field to slow the atoms down and hold them in the center. Trap most of them and get them cold enough, then hold it there. The laser and magnet drift over time, so keep correcting them and set a new best hold time.</p>
+<div class="seg" role="group" aria-label="Game mode"><button id="mEx" type="button" aria-pressed="true">Explorer</button><button id="mTech" type="button" aria-pressed="false">Technician</button></div>
+<div class="grid">
+  <div class="panel"><canvas id="c" width="600" height="600" aria-label="Simulated cloud of rubidium atoms"></canvas></div>
+  <div class="panel">
+    <div class="stats">
+      <div class="stat"><b id="nTrap">0</b><span>atoms trapped (goal 120+)</span></div>
+      <div class="stat"><b id="temp">—</b><span>temperature (goal under 200 µK)</span><div class="bar"><i id="tbar"></i></div></div>
+    </div>
+    <p id="hint" role="status">Press “Load new atoms” to start.</p>
+    <div class="ctl"><label for="det"><span id="detL">Laser tuning (detuning)</span><span id="detv"></span></label>
+      <input id="det" type="range" min="-4" max="2" step="0.05" value="0.5">
+      <small id="detS">Left: slightly redder than the atoms’ resonance (780 nm). Right: bluer.</small></div>
+    <div class="ctl" id="cPow"><label for="pow"><span>Laser power</span><span id="powv"></span></label>
+      <input id="pow" type="range" min="0.1" max="6" step="0.1" value="1"></div>
+    <div class="ctl" id="cGrad"><label for="grad"><span>Magnetic field gradient</span><span id="gradv"></span></label>
+      <input id="grad" type="range" min="0" max="1" step="0.02" value="0"></div>
+    <div class="ctl" id="cRep"><label for="rep"><span>Repump frequency</span><span id="repv">off, 0 dark</span></label>
+      <input id="rep" type="range" min="-1" max="1" step="0.01" value="0">
+      <small>Switch the repump on, then sweep until the gray atoms come back.</small>
+      <div class="seg" style="margin:8px 0 0"><button id="bRep" type="button" aria-pressed="false">Repump off</button></div></div>
+    <button id="load" type="button">Load new atoms</button>
+    <p class="note" style="margin:16px 0 6px">Real-lab check: does the trap disappear when you block a beam or turn off the coils?</p>
+    <div class="seg"><button id="bBlock" type="button" aria-pressed="false">Block a beam</button><button id="bCoil" type="button" aria-pressed="false">Coils off</button></div>
+    <button id="bDisp" type="button" style="display:none">Dispenser off</button>
+    <div class="stats" style="margin-top:14px"><div class="stat"><b id="holdT">0.0 s</b><span>current hold</span><div class="bar"><i id="hbar"></i></div></div><div class="stat"><b id="best">0.0 s</b><span>best hold</span></div></div>
+    <p id="evt" role="status"></p>
+    <div id="end"><h2 id="endT"></h2><p id="endB"></p><button id="again" type="button">Play again</button></div>
+  </div>
+</div>
+<p class="note">Prototype. This is a simplified 2D model: light slows atoms that move toward a laser only when the laser is slightly red-detuned, the magnetic field gradient pushes atoms back toward the center, and each photon scattered adds a small random kick. Temperatures are scaled for gameplay, with a goal near rubidium’s Doppler cooling limit of about 146 µK.</p>
+</main>
+<script>
+(function(){
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var W=600,C=W/2,R=270,N=200;
+var det=document.getElementById('det'),pow=document.getElementById('pow'),grad=document.getElementById('grad');
+var atoms=[],alive=0,T=0,hold=0,won=false,started=false,best=0,offD=0,offG=0,tD=0,tG=0,evtT=0,msgT=0,armed=false,running=false,mode='ex',ended=false,rmax=0,blocked=false,coilsOff=false,pLoss=false,powM=1,repOn=false,repT=0,darkN=0;
+function gauss(){var u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function load(){atoms=[];for(var i=0;i<N;i++){var a=Math.random()*6.283,r=Math.sqrt(Math.random())*90;
+atoms.push({x:Math.cos(a)*r,y:Math.sin(a)*r,vx:gauss()*45,vy:gauss()*45,on:true})}
+hold=0;won=false;started=true;running=false;offD=0;offG=0;tD=0;tG=0;armed=false;setEvt('');ended=false;rmax=0;document.getElementById('end').style.display='none';blocked=false;coilsOff=false;pLoss=false;powM=1;repOn=false;darkN=0;repT=Math.random()*1.4-0.7;document.getElementById('rep').value=0;syncBtns();
+alive=N;var sv0=0;for(var j=0;j<N;j++)sv0+=atoms[j].vx*atoms[j].vx+atoms[j].vy*atoms[j].vy;T=sv0/N/7200*2000}
+document.getElementById('load').onclick=load;
+function setEvt(t){document.getElementById('evt').textContent=t}
+[det,pow,grad].forEach(function(e){e.addEventListener('input',function(){if(started&&!ended)running=true})});
+function endRound(k){running=false;ended=true;setEvt('');
+var ex=mode==='ex',t=document.getElementById('endT'),b=document.getElementById('endB');
+if(k==='win'){t.textContent=ex?'You trapped the atoms!':'Stable trap: '+rmax.toFixed(1)+' seconds';
+b.textContent='Each of these atoms can act as a qubit, the building block of a quantum computer. Quantum computers can solve some problems far faster than regular ones, but first someone has to cool, trap and steady real atoms like these. Real machines use thousands of them, and technicians keep the lasers and magnets tuned.'}
+else{t.textContent=rmax>0?'The trap came apart after '+rmax.toFixed(1)+' seconds':'The atoms got away';
+b.textContent=ex?'Slow the atoms with the laser tuning so they stay near the middle. Try again!':(rmax>0?'Drift is an everyday problem in real labs. Technicians keep watching and re-tuning so the atoms stay trapped. Try again and see if you can beat your best hold.':'The atoms escaped before a trap formed. Tune the laser slightly low, switch on the repump, and add some magnetic field, then try again.')}
+document.getElementById('end').style.display='block'}
+function setMode(m){mode=m;var ex=m==='ex';
+document.getElementById('mEx').setAttribute('aria-pressed',ex);
+document.getElementById('mTech').setAttribute('aria-pressed',!ex);
+document.getElementById('cPow').style.display=ex?'none':'';
+document.getElementById('cGrad').style.display=ex?'none':'';
+document.getElementById('cRep').style.display=ex?'none':'';
+det.min=ex?-3:-4;det.max=ex?1:2;det.value=0.5;
+document.getElementById('detL').textContent=ex?'Laser tuning':'Laser tuning (detuning)';
+document.getElementById('detS').textContent=ex?'The laser is invisible. Slide left to tune it lower, right to tune it higher.':'Left: slightly redder than the atoms’ resonance (780 nm). Right: bluer.';
+document.getElementById('intro').textContent=ex?'You’re running a trap for rubidium atoms. Slide the laser tuning to slow the atoms down and hold them in the middle for 5 seconds. On screen, cold atoms glow blue.':'You’re running a magneto-optical trap for rubidium atoms. Tune the laser and the magnetic field to slow the atoms down and hold them in the center. Trap most of them and get them cold enough, then hold it there. Switch on the repump and tune it, or atoms will go dark and drift away. Like in a real lab, things go wrong: the laser lock slips, the fiber loses power, pressure rises. Fix each one and set a new best hold time.'}
+document.getElementById('mEx').onclick=function(){setMode('ex');load()};
+document.getElementById('mTech').onclick=function(){setMode('tech');load()};
+document.getElementById('again').onclick=load;
+function repEff(){if(mode==='ex')return 1;if(!repOn)return 0;return Math.max(0,1-Math.abs(+document.getElementById('rep').value-repT)/0.3)}
+function syncBtns(){document.getElementById('bRep').setAttribute('aria-pressed',repOn);document.getElementById('bRep').textContent=repOn?'Repump on':'Repump off';document.getElementById('bBlock').setAttribute('aria-pressed',blocked);document.getElementById('bBlock').textContent=blocked?'Unblock the beam':'Block a beam';
+document.getElementById('bCoil').setAttribute('aria-pressed',coilsOff);document.getElementById('bCoil').textContent=coilsOff?'Coils on':'Coils off';
+document.getElementById('bDisp').style.display=pLoss?'':'none'}
+document.getElementById('bRep').onclick=function(){repOn=!repOn;syncBtns()};
+document.getElementById('bBlock').onclick=function(){blocked=!blocked;syncBtns()};
+document.getElementById('bCoil').onclick=function(){coilsOff=!coilsOff;syncBtns()};
+document.getElementById('bDisp').onclick=function(){pLoss=false;setEvt('');syncBtns()};
+function drift(){var s=Math.random()<.5?1:-1,r=Math.random();
+if(r<.3){tD=s*(0.3+Math.random()*0.4);setEvt('The laser lock slipped. Re-tune the laser.');msgT=6}
+else if(r<.55){tG=s*(0.2+Math.random()*0.2);setEvt('The coil current is drifting. Re-adjust the field.');msgT=6}
+else if(r<.8){powM=Math.max(0.4,powM*0.75);setEvt('Fiber coupling dropped, so less laser power is arriving. Turn the power up.');msgT=6}
+else if(!pLoss){pLoss=true;setEvt('Pressure is rising! Press Dispenser off right away.');msgT=0;syncBtns()}}
+function params(){var ex=mode==='ex',d=+det.value+(ex?0:offD),s=(ex?1.5:+pow.value)*powM,g=coilsOff?0:(ex?0.6:Math.max(0,Math.min(1,+grad.value+offG))),q=1+s+4*d*d;
+return{d:d,s:s,g:g,f:s*(-4*d)/(q*q),r:s/q}}
+function step(dt){var p=params(),gam=12*p.f,k=40*p.g*p.f,kick=60*Math.sqrt(p.r*dt),push=blocked?60*Math.min(1,p.r*3):0,kx=pLoss?1.6:1,eff=repEff();
+var sv=0,n=0,dn=0;
+for(var i=0;i<atoms.length;i++){var a=atoms[i];if(!a.on)continue;
+if(pLoss&&Math.random()<0.25*dt){a.on=false;continue}
+if(a.dark){if(Math.random()<8*eff*dt)a.dark=false}
+else{var fx=blocked?push:(-gam*a.vx-k*a.x);a.vx+=fx*dt+gauss()*kick*kx;a.vy+=(-gam*a.vy-k*a.y)*dt+gauss()*kick*kx;if(mode!=='ex'&&Math.random()<1.2*p.r*dt)a.dark=true}
+var sp=Math.hypot(a.vx,a.vy);if(sp>400){a.vx*=400/sp;a.vy*=400/sp}
+a.x+=a.vx*dt;a.y+=a.vy*dt;
+if(Math.hypot(a.x,a.y)>R-10)a.on=false;else if(a.dark)dn++;else{sv+=a.vx*a.vx+a.vy*a.vy;n++}}
+alive=n;darkN=dn;T=n?(sv/n)/7200*2000:0;return p}
+function hint(p){var h=document.getElementById('hint'),m,c='';
+if(!started){m='Press “Load new atoms” to start.'}
+else if(ended){m='Round over. Press Play again to go another round.'}
+else if(!running){m=mode==='ex'?'The atoms are paused. Move the laser tuning slider to start.':'Atoms are loaded and paused. Set up your controls, then move any slider to release them.'}
+else if(alive<20){m='Most atoms escaped. Load new atoms and try again.';c='bad'}
+else if(blocked){m='One beam is blocked, so the trap can’t hold the atoms along that line.';c='bad'}
+else if(coilsOff){m='The coils are off. The lasers still slow the atoms, but nothing pulls them back to the center.';c='bad'}
+else if(pLoss){m='Pressure is rising. Press Dispenser off.';c='bad'}
+else if(mode==='tech'&&darkN>25&&!repOn){m='Lots of atoms went dark and stopped responding. Switch the repump on.';c='bad'}
+else if(mode==='tech'&&darkN>25&&repEff()<0.6){m='The repump isn’t matching, so atoms stay dark. Sweep the repump frequency until the gray atoms come back.';c='bad'}
+else if(mode==='ex'){if(won){m='You’re holding the atoms. Keep it steady!';c='ok'}else if(p.d>=0){m='This tuning speeds the atoms up. Slide it to the left.';c='bad'}else if(p.d<-1.8){m='This tuning is too weak. Slide it back a little.';c='bad'}else{m='Keep going until the atoms turn blue and stay in the middle.'}}
+else if(won){m='Atoms are trapped and cold. Keep it steady.';c='ok'}
+else if(p.d>=0){m='The laser is tuned at or above resonance, so atoms speed up instead of slowing. Slide the color to the left.';c='bad'}
+else if(p.g<0.15&&T<400){m='Atoms are cooling, but nothing holds them in place. Add magnetic field gradient.';c='bad'}
+else if(p.d<-2.5){m='The laser is too far off resonance to push much. Try a smaller detuning.';c='bad'}
+else if(p.s>3.5){m='Too much light adds heating. Try lowering the power.';c='bad'}
+else if(p.s<0.4){m='The laser is too weak to slow the atoms. Turn up the power.';c='bad'}
+else if(T>=200){m='Getting closer. Fine-tune the color and power to cool the cloud further.'}
+else{m='Cold enough. Now keep at least 120 atoms in the trap.'}
+h.textContent=m;h.className=c}
+function draw(){ctx.clearRect(0,0,W,W);
+ctx.strokeStyle='rgba(120,160,190,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(C,C,R,0,6.283);ctx.stroke();
+ctx.strokeStyle='rgba(255,90,70,.28)';ctx.lineWidth=6;
+[[0,C,W,C],[C,0,C,W]].forEach(function(l,ix){ctx.globalAlpha=(blocked&&ix===0)?0.15:1;ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(l[2],l[3]);ctx.stroke()});ctx.globalAlpha=1;
+ctx.fillStyle='rgba(255,120,100,.7)';ctx.font='14px sans-serif';ctx.fillText('780 nm laser beams (invisible)',14,C-12);
+ctx.globalCompositeOperation='lighter';
+for(var i=0;i<atoms.length;i++){var a=atoms[i];if(!a.on)continue;
+var sp=Math.min(Math.hypot(a.vx,a.vy)/90,1),hue=190-sp*150;
+ctx.fillStyle=a.dark?'rgba(130,140,150,.55)':'hsla('+hue+',90%,'+(62-sp*12)+'%,.9)';
+ctx.beginPath();ctx.arc(C+a.x,C+a.y,4,0,6.283);ctx.fill()}
+ctx.globalCompositeOperation='source-over'}
+function ui(p){
+document.getElementById('detv').textContent=mode==='ex'?(p.d>=0?'too high':p.d<-1.8?'too low':'in range'):p.d.toFixed(2)+' Γ';
+document.getElementById('powv').textContent=p.s.toFixed(1);
+document.getElementById('gradv').textContent=Math.round(p.g*100)+'%';
+document.getElementById('holdT').textContent=hold.toFixed(1)+' s';
+document.getElementById('best').textContent=best.toFixed(1)+' s';
+document.getElementById('hbar').style.width=Math.min(100,hold/Math.max(best,10)*100)+'%';
+document.getElementById('repv').textContent=(repOn?'on':'off')+', '+darkN+' dark';
+document.getElementById('nTrap').textContent=alive;
+document.getElementById('temp').textContent=started&&alive?Math.round(T)+' µK':'—';
+document.getElementById('tbar').style.width=started&&alive?Math.min(100,T/20)+'%':'0%'}
+var last=performance.now();
+function frame(t){var dt=Math.min((t-last)/1000,.05);last=t;var p=params();
+if(started&&running){for(var i=0;i<4;i++)step(dt/4);
+won=alive>=120&&T<200;
+if(won){hold+=dt;if(hold>best)best=hold;if(!armed){armed=true;evtT=6}}else hold=0;
+if(armed&&mode==='tech'){evtT-=dt;if(evtT<=0){evtT=7+Math.random()*4;drift()}}
+var kd=Math.min(1,dt/2.5);offD+=(tD-offD)*kd;offG+=(tG-offG)*kd;
+if(msgT>0){msgT-=dt;if(msgT<=0)setEvt('')}
+if(hold>rmax)rmax=hold;
+if(hold>=(mode==='ex'?5:15))endRound('win');else if(alive<20)endRound('lost');}
+hint(p);ui(p);draw();requestAnimationFrame(frame)}
+setMode('ex');ui(params());draw();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
