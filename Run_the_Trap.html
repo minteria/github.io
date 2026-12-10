@@ -1,0 +1,438 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Run the Trap</title>
+<style>
+:root{--bg:#f3f5f7;--panel:#fff;--ink:#14202b;--mute:#52606d;--line:#d3dae0;--acc:#0b6e8a;--good:#1b7f4b;--warn:#b4531a;--bad:#b3261e;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d141b;--panel:#16212b;--ink:#e8eef3;--mute:#9fb0be;--line:#2b3a47;--acc:#5ccbe6;--good:#6fd69b;--warn:#f0a15f;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d141b;--panel:#16212b;--ink:#e8eef3;--mute:#9fb0be;--line:#2b3a47;--acc:#5ccbe6;--good:#6fd69b;--warn:#f0a15f;--bad:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:1.7rem;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:1rem;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+.card h2 small{font-weight:400;color:var(--mute)}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#05090d}
+#c{aspect-ratio:1/1}
+#scope{background:#0a1218;margin:6px 0}
+.ctl{margin:8px 0}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;font-size:.92rem}
+.ctl label span+span{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:500}
+input[type=range]{width:100%;accent-color:var(--acc);height:30px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}}
+.stat{border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.stat b{display:block;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:.78rem}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px;position:relative}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--bad)}
+#hint{min-height:3.4em;margin:0 0 10px;padding:8px 10px;border-left:4px solid var(--acc);background:var(--bg);border-radius:0 6px 6px 0}
+#hint.bad{border-color:var(--warn)}#hint.ok{border-color:var(--good)}#hint.alarm{border-color:var(--bad)}
+button{font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#06202a}}
+button[aria-pressed="false"],button.ghost{background:var(--panel);color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.row>button{flex:1;min-width:120px}
+.seg{display:flex;gap:8px;margin-bottom:12px}.seg button{flex:1}
+#chk{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
+#chk li{padding:3px 0 3px 26px;position:relative;color:var(--mute)}
+#chk li::before{content:"";position:absolute;left:2px;top:7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--line)}
+#chk li.done{color:var(--ink)}#chk li.done::before{background:var(--good);border-color:var(--good)}
+#chk li.next{color:var(--ink);font-weight:600}#chk li.next::before{border-color:var(--acc)}
+#evt{min-height:1.5em;font-weight:600;color:var(--warn);margin:8px 0 0}
+#end{display:none;margin-top:12px;padding:12px;border:2px solid var(--good);border-radius:10px}
+#end.lost{border-color:var(--bad)}
+#end h2{font-size:1.1rem}
+.note{color:var(--mute);font-size:.85rem;max-width:80ch}
+details{margin-top:14px;color:var(--mute);font-size:.88rem}
+details summary{cursor:pointer;color:var(--ink);font-weight:600}
+details ul{margin:6px 0;padding-left:20px}
+.tag{font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;color:var(--mute);font-weight:500}
+.adv{}
+</style>
+</head>
+<body>
+<main>
+<h1>Run the Trap</h1>
+<p class="sub" id="intro"></p>
+<div class="seg" role="group" aria-label="Game mode"><button id="mEx" type="button" aria-pressed="true">Explorer</button><button id="mTech" type="button" aria-pressed="false">Lab technician</button></div>
+<div class="grid">
+  <div class="panel">
+    <div class="seg" role="group" aria-label="View"><button id="vCam" type="button" aria-pressed="true">Camera view</button><button id="vSci" type="button" aria-pressed="false">Science view</button></div>
+    <canvas id="c" width="600" height="600" aria-label="Simulated camera view of the rubidium cloud"></canvas>
+    <div class="stats">
+      <div class="stat"><b id="nTrap">0</b><span>atoms in the cloud</span></div>
+      <div class="stat"><b id="temp">&mdash;</b><span>temperature (goal under 200 µK)</span><div class="bar"><i id="tbar"></i></div></div>
+      <div class="stat adv"><b id="pw">&mdash;</b><span>power on one arm (need 3+ mW)</span></div>
+      <div class="stat adv"><b id="pr">&mdash;</b><span>chamber pressure (limit 1e-7 Torr)</span><div class="bar"><i id="pbar"></i><u style="left:50%"></u></div></div>
+    </div>
+    <p id="hint" role="status"></p>
+    <ol id="chk" class="adv"></ol>
+  </div>
+  <div class="panel" id="ctl">
+    <div class="card"><h2 id="cbT">Control box <small>(label 23)</small></h2>
+      <div class="adv">
+        <div class="row"><button id="bBox" type="button" aria-pressed="false">Box off</button><button id="bLaser" type="button" aria-pressed="false" disabled>Laser off</button></div>
+        <div class="ctl"><label for="temp_s"><span>Laser temperature</span><span id="tempv"></span></label><input id="temp_s" type="range" min="26" max="31" step="0.01" value="27.4"></div>
+        <div class="ctl"><label for="cur_s"><span>Laser current</span><span id="curv"></span></label><input id="cur_s" type="range" min="78" max="102" step="0.1" value="84"></div>
+        <canvas id="scope" width="300" height="84" aria-label="Spectroscopy signal"></canvas>
+        <div class="row"><button id="bRep" type="button" aria-pressed="false" disabled>Repump off</button><button id="bLock" type="button" disabled>Lock laser</button></div>
+      </div>
+      <div class="ctl"><label for="vco"><span id="vcoL">Repump frequency knob</span><span id="vcov"></span></label><input id="vco" type="range" min="2940" max="3010" step="0.5" value="2930">
+        <div class="row adv"><button id="vM" type="button" class="ghost">&minus; 0.5 MHz</button><button id="vP" type="button" class="ghost">+ 0.5 MHz</button></div></div>
+    </div>
+    <div class="card adv"><h2>Optics table <small>(mirrors 12 and 15, half-wave plate 14, power meter 28)</small></h2>
+      <div class="ctl"><label for="mA"><span>Mirror 12</span><span id="mAv"></span></label><input id="mA" type="range" min="-1" max="1" step="0.005" value="0"></div>
+      <div class="ctl"><label for="mB"><span>Mirror 15</span><span id="mBv"></span></label><input id="mB" type="range" min="-1" max="1" step="0.005" value="0"></div>
+      <div class="ctl"><label for="hw"><span>Half-wave plate 14</span><span id="hwv"></span></label><input id="hw" type="range" min="-20" max="20" step="0.5" value="0"></div>
+      <p class="note" style="margin:4px 0 0" id="optR"></p>
+    </div>
+    <div class="card adv"><h2>The trap <small>(dispenser clips 21, coils 25)</small></h2>
+      <div class="row"><button id="bDisp" type="button" aria-pressed="false">Dispenser off</button><button id="bCoil" type="button" aria-pressed="false">Coils off</button></div>
+      <p class="note" style="margin:2px 0 6px" id="dispT"></p>
+      <div class="ctl"><label for="coilA"><span>Coil current</span><span id="coilv"></span></label><input id="coilA" type="range" min="0" max="2" step="0.05" value="1"></div>
+      <div class="row"><button id="bBlock" type="button" aria-pressed="false">Block one beam</button></div>
+    </div>
+    <div class="stats" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><b id="holdT">0.0 s</b><span id="holdL">current hold</span><div class="bar"><i id="hbar"></i></div></div>
+      <div class="stat"><b id="best">0.0 s</b><span>best hold</span></div>
+    </div>
+    <p id="evt" role="status"></p>
+    <div id="end"><h2 id="endT"></h2><p id="endB"></p><button id="again" type="button">Play again</button></div>
+  </div>
+</div>
+<details><summary>What is real here, and what is simplified</summary>
+<ul>
+<li>The steps follow your lab manual: control box on, laser on, find the rubidium lines at about 28 &deg;C and 90 mA, repump on, lock, then dispenser and coils (about 5 A and about 1 A), then sweep the repump knob until the cloud appears, then check it with the three tests in section 6.2. The dispenser should stay on no longer than 5 minutes (sped up here to 60 s), and it must be shut off if the pressure passes 1e-7 Torr.</li>
+<li>The repump knob is really the VCO that makes the 2.9 GHz sideband. In the group&rsquo;s poster, only one of three settings made a cloud: 58 MHz below resonance worked, while 77 and 45 MHz did not. The game copies that narrow window. The right setting moves a little every round, as the manual says it does session to session. Why the best detuning is about 10 linewidths is still an open question for the lab.</li>
+<li>Mirrors 12 and 15, and the half-wave plate 14, copy the real alignment job. The 3 mW per arm target and the &plusmn;5&deg; polarization limit come from the manual and poster. How strongly a polarization error dims the cloud is a game choice.</li>
+<li>The game does not name which power supply runs the dispenser or the coils, because that is still being confirmed. It also does not say what operators do with the dispenser once the cloud forms, since the manual does not cover that.</li>
+<li>Simplified on purpose: the atoms live in a 2D model with random photon kicks, temperatures are scaled for play, time is sped up, and the line-finding scope shows one clean peak instead of the real set of Rb-85 and Rb-87 lines. Camera colors are false color, because the real light is invisible infrared.</li>
+</ul></details>
+</main>
+<script>
+(function(){
+'use strict';
+var W=600,C=300,R=270,MAXA=230;
+var $=function(i){return document.getElementById(i)};
+var cv=$('c'),ctx=cv.getContext('2d'),sc=$('scope'),sx=sc.getContext('2d');
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function gauss(){var u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+var mode='ex',view='cam',S={},atoms=[],best=0,last=performance.now();
+var ids=['vco','temp_s','cur_s','mA','mB','hw','coilA'];
+
+function reset(m){
+  mode=m;var ex=m==='ex';
+  var a0=rnd(-.15,.15),b0=rnd(-.15,.15);
+  S={boxOn:ex,laserOn:ex,temp:ex?28.7:27.4,cur:ex?90.2:84,locked:ex,lockErr:0,repOn:ex,
+     vco:ex?2940:2930,vcoOpt:2973+rnd(-9,9),a0:a0,b0:b0,mA:ex?a0:a0+.1,mB:ex?b0:b0-.1,hw:0,polD:0,
+     disp:ex,dispOn:0,dispEver:ex,coilsOn:ex,coilsEver:ex,coilA:1,coilD:0,coilDt:0,
+     h:ex?1:0,Q:0,press:ex?3e-9:2e-9,blocked:false,spawn:0,
+     cloud:false,cloudSeen:false,hold:0,rmax:0,armed:false,evtT:0,msgT:0,alarmT:0,
+     blockT:0,coilOffT:0,okBlock:false,okCoil:false,okCur:false,coilRef:null,
+     n:0,T:0,dark:0,ended:false,msg:''};
+  atoms=[];
+  $('end').style.display='none';
+  setMode(m);
+  syncControls();setEvt('');
+}
+function setMode(m){
+  var ex=m==='ex';
+  $('mEx').setAttribute('aria-pressed',ex);$('mTech').setAttribute('aria-pressed',!ex);
+  var adv=document.querySelectorAll('.adv');for(var i=0;i<adv.length;i++)adv[i].style.display=ex?'none':'';
+  document.querySelectorAll('#ctl .card')[1].style.display=ex?'none':'';
+  document.querySelectorAll('#ctl .card')[2].style.display=ex?'none':'';
+  $('vcoL').textContent=ex?'Laser tuning':'Repump frequency knob (VCO)';
+  $('cbT').innerHTML=ex?'Tune the laser':'Control box <small>(label 23)</small>';
+  $('holdL').textContent=ex?'current hold (goal 5 s)':'current hold (goal 20 s)';
+  $('intro').textContent=ex?
+   'A rubidium trap holds atoms in place with laser light and a magnetic field. Here the lab is already set up. Tune the laser, and hold a bright cloud in the middle for 5 seconds. The camera sees invisible infrared light, so the glow is shown in false color.':
+   'You are running the real trap, step by step, as in the lab manual. Bring the laser up, lock it, release the rubidium, and sweep the repump knob until the cloud appears. Then prove it is a real trap and hold it for 20 seconds while things drift, as they do in the lab.';
+}
+function syncControls(){
+  $('bBox').setAttribute('aria-pressed',S.boxOn);$('bBox').textContent=S.boxOn?'Box on':'Box off';
+  $('bLaser').setAttribute('aria-pressed',S.laserOn);$('bLaser').textContent=S.laserOn?'Laser on':'Laser off';$('bLaser').disabled=!S.boxOn;
+  $('bRep').setAttribute('aria-pressed',S.repOn);$('bRep').textContent=S.repOn?'Repump on':'Repump off';$('bRep').disabled=!S.laserOn;
+  $('bDisp').setAttribute('aria-pressed',S.disp);$('bDisp').textContent=S.disp?'Dispenser on':'Dispenser off';
+  $('bCoil').setAttribute('aria-pressed',S.coilsOn);$('bCoil').textContent=S.coilsOn?'Coils on':'Coils off';
+  $('bBlock').setAttribute('aria-pressed',S.blocked);$('bBlock').textContent=S.blocked?'Unblock the beam':'Block one beam';
+  $('temp_s').value=S.temp;$('cur_s').value=S.cur;$('vco').value=S.vco;$('mA').value=S.mA;$('mB').value=S.mB;$('hw').value=S.hw;$('coilA').value=S.coilA;
+}
+function linesVisible(){return S.laserOn&&Math.abs(S.temp-28.7)<0.9&&Math.abs(S.cur-90.2)<5}
+function coupling(){if(mode==='ex')return 1;var da=S.mA-S.a0,db=S.mB-S.b0;return Math.exp(-(da*da+db*db+1.2*da*db)/0.08)}
+function polErr(){return S.hw+S.polD}
+function polF(){var e=Math.abs(polErr());return e<=5?1:Math.max(.15,1-(e-5)/10)}
+function mW(){return S.laserOn?4.6*coupling()*polF():0}
+function Ieff(){return S.coilA+S.coilD}
+function effDet(){
+  if(!S.locked)return -6;
+  return -0.9-(S.vco-S.vcoOpt)/12+S.lockErr/12;
+}
+function repEff(){return(S.repOn&&S.locked)?clamp(1-Math.abs(S.lockErr)/20,0,1):0}
+function params(){
+  var d=effDet(),s=S.laserOn?1.6*(mW()/4.6):0,g=S.coilsOn?clamp(Ieff()*0.6,0,1.2):0,q=1+s+4*d*d;
+  return{d:d,s:s,g:g,f:s*(-4*d)/(q*q),r:s/q};
+}
+function setEvt(t){$('evt').textContent=t}
+function spawnAtom(){
+  var a=Math.random()*6.283,r=R-14,v=Math.abs(gauss())*60+30;
+  atoms.push({x:Math.cos(a)*r,y:Math.sin(a)*r,vx:-Math.cos(a)*v+gauss()*15,vy:-Math.sin(a)*v+gauss()*15,on:true,dark:false});
+}
+function step(dt){
+  var ex=mode==='ex',p=params();
+  // dispenser, vapor, pressure
+  if(S.disp){S.h+=(1-S.h)*Math.min(1,dt/4);S.dispOn+=dt;S.dispEver=true}else{S.h+=(0-S.h)*Math.min(1,dt/6)}
+  if(!ex){S.Q+=(S.h*dt/50)-S.Q*(S.disp?0:dt/12);S.Q=Math.max(0,S.Q);S.press=2e-9+1.1e-7*S.Q}
+  if(!S.disp&&S.dispOn>0)S.dispOn=Math.max(0,S.dispOn-dt*0.5);
+  // loading
+  S.spawn+=(ex?30:36)*S.h*dt;
+  while(S.spawn>=1){S.spawn-=1;if(atoms.length<MAXA)spawnAtom();else break}
+  // atoms
+  var gam=12*p.f,k=40*p.g*p.f,kick=60*Math.sqrt(p.r*dt)*(p.g<0.1?3:1),push=S.blocked?60*Math.min(1,p.r*3):0,eff=repEff();
+  var loss=0.01+0.08*Math.max(0,(S.press-2e-8)/1e-7);
+  var sv=0,n=0,dn=0,keep=[];
+  for(var i=0;i<atoms.length;i++){var a=atoms[i];
+    if(Math.random()<loss*dt)continue;
+    if(a.dark){if(Math.random()<8*eff*dt)a.dark=false}
+    else{
+      var fx=S.blocked?push+(-gam*a.vx):(-gam*a.vx-k*a.x);
+      a.vx+=fx*dt+gauss()*kick;a.vy+=(-gam*a.vy-k*a.y)*dt+gauss()*kick;
+      var pd=S.laserOn?(ex?0:1.2*p.r*dt):0;
+      if(!ex&&Math.hypot(a.x,a.y)<150&&Math.random()<pd)a.dark=true;
+      if(!S.laserOn&&Math.random()<0)a.dark=false;
+    }
+    var sp=Math.hypot(a.vx,a.vy);if(sp>400){a.vx*=400/sp;a.vy*=400/sp}
+    a.x+=a.vx*dt;a.y+=a.vy*dt;
+    if(Math.hypot(a.x,a.y)>R-6&&(a.x*a.vx+a.y*a.vy)>0)continue;
+    keep.push(a);
+    if(Math.hypot(a.x,a.y)<75){if(a.dark)dn++;else if(Math.hypot(a.vx,a.vy)<90){sv+=a.vx*a.vx+a.vy*a.vy;n++}}
+  }
+  atoms=keep;S.n=n;S.dark=dn;var Tn=n?(sv/n)/7200*2000:0;S.T=(n>5&&S.T>0)?S.T+(Tn-S.T)*Math.min(1,dt/0.8):Tn;
+  S.cloud=n>=60&&S.T<400;
+  var won=n>=80&&S.T<200;
+  if(S.cloud&&!S.cloudSeen){S.cloudSeen=true;S.coilRef=S.coilA}
+  var checked=ex||(S.okBlock&&S.okCoil&&S.okCur);
+  if(won&&checked){S.hold+=dt;if(S.hold>best)best=S.hold;if(!S.armed&&!ex){S.armed=true;S.evtT=6}}else S.hold=0;
+  if(S.hold>S.rmax)S.rmax=S.hold;
+  // drifts
+  if(!ex){
+    S.coilD+=(S.coilDt-S.coilD)*Math.min(1,dt/2.5);
+    if(S.armed){S.evtT-=dt;if(S.evtT<=0){S.evtT=8+Math.random()*4;drift()}}
+    if(S.msgT>0){S.msgT-=dt;if(S.msgT<=0)setEvt('')}
+    // checks
+    if(S.cloudSeen){
+      if(S.blocked){S.blockT+=dt;if(S.blockT>1.5)S.okBlock=true}
+      if(!S.coilsOn){S.coilOffT+=dt;if(S.coilOffT>1.5)S.okCoil=true}
+    }
+    if(S.cloud&&S.coilRef!==null&&Math.abs(S.coilA-S.coilRef)>=0.3&&S.coilsOn)S.okCur=true;
+    // pressure alarm
+    if(S.disp&&S.press>1e-7){S.alarmT+=dt;if(S.alarmT>6&&!S.ended)endRound('pressure')}else S.alarmT=Math.max(0,S.alarmT-dt);
+  }
+  if(!S.ended){
+    if(S.hold>=(ex?5:20))endRound('win');
+  }
+}
+function drift(){
+  var r=Math.random(),sg=Math.random()<.5?1:-1;
+  if(r<.28){S.lockErr=sg*rnd(18,32);S.msgT=7;setEvt('The laser lock slipped. Press Re-lock.');}
+  else if(r<.52){S.a0=clamp(S.a0+sg*rnd(.18,.28),-.9,.9);S.b0=clamp(S.b0+sg*rnd(.15,.25),-.9,.9);S.msgT=7;setEvt('Fiber coupling dropped. Walk mirrors 12 and 15 until the power meter reads 3 mW or more.');}
+  else if(r<.76){S.polD=sg*rnd(7,12);S.msgT=7;setEvt('The polarization drifted. Bring it back within 5 degrees with the half-wave plate 14.');}
+  else{S.coilDt=sg*rnd(.5,.75);S.msgT=7;setEvt('The coil current is drifting. Re-adjust it.');}
+}
+function endRound(k){
+  S.ended=true;var ex=mode==='ex',t=$('endT'),b=$('endB'),e=$('end');
+  e.className=k==='win'?'':'lost';
+  if(k==='win'){
+    t.textContent=ex?'You trapped the atoms!':'Stable trap: '+S.rmax.toFixed(1)+' seconds';
+    var ck=(S.okBlock?1:0)+(S.okCoil?1:0)+(S.okCur?1:0);
+    b.textContent=(ex?'':'Checks passed: '+ck+' of 3. ')+'Cold trapped atoms are where atomic clocks, quantum computers and very sensitive sensors start. In a real lab, someone keeps the lasers and magnets tuned so the atoms stay put.';
+  }else if(k==='pressure'){
+    t.textContent='Pressure alarm';
+    b.textContent='The dispenser stayed on while the pressure was above 1e-7 Torr. The manual says to turn it off immediately, even if you can already see the glow, because the vacuum is what keeps the experiment working.';
+  }
+  e.style.display='block';
+}
+function nextStep(){
+  var vis=linesVisible();
+  if(!S.boxOn)return 0;
+  if(!(S.laserOn&&vis))return 1;
+  if(!S.repOn)return 2;
+  if(!S.locked)return 3;
+  if(!(S.dispEver&&S.coilsEver))return 4;
+  if(!S.cloudSeen)return 5;
+  if(!(S.okBlock&&S.okCoil&&S.okCur))return 6;
+  return 7;
+}
+var CH=['Power on the control box','Laser on, rubidium lines visible (about 28 °C, 90 mA)','Repump on','Lock the laser','Dispenser and coils on (watch the pressure)','Sweep the repump knob until the cloud appears','Check it is real: block a beam, coils off, change coil current','Hold the cloud for 20 seconds'];
+function drawChk(){
+  var n=nextStep(),h='';
+  for(var i=0;i<CH.length;i++){
+    var done=i<n||(i===7&&S.hold>=20),cls=done?'done':(i===n?'next':'');
+    var sub=i===6?' ('+(S.okBlock?'block ✓ ':'block · ')+(S.okCoil?'coils ✓ ':'coils · ')+(S.okCur?'current ✓':'current ·')+')':'';
+    h+='<li class="'+cls+'">'+CH[i]+sub+'</li>';
+  }
+  $('chk').innerHTML=h;
+}
+function hint(p){
+  var h=$('hint'),m,c='',ex=mode==='ex';
+  if(S.ended){m='Round over. Press Play again for another go.'}
+  else if(ex){
+    if(S.hold>0){m='You are holding the cloud. Keep it steady.';c='ok'}
+    else if(S.n<20&&S.cloudSeen&&atoms.length<5){m='The cloud faded. Slide the tuning slowly until it glows again.';c='bad'}
+    else if(p.d>=-0.2){m='This tuning heats the atoms instead of slowing them. Slide it to the right.';c='bad'}
+    else if(p.d<-2){m='This tuning is too far off to push much. Slide it back to the left.';c='bad'}
+    else m='Close. Nudge the tuning until the glow gets brighter and settles in the middle.';
+  }else{
+    var n=nextStep();
+    if(S.disp&&S.press>1e-7){m='Pressure is above 1e-7 Torr. Turn the dispenser off right now.';c='alarm'}
+    else if(S.disp&&S.dispOn>60){m='The dispenser has been on past its limit (the manual says 5 minutes, sped up to 60 s here). Turn it off.';c='alarm'}
+    else if(S.cloudSeen&&S.armed&&S.msgT>0){m=$('evt').textContent;c='bad'}
+    else if(n===0)m='Start by powering on the control box.';
+    else if(n===1)m=!S.laserOn?'Turn the laser on.':'Tune the laser temperature first, then the current, until the spectroscopy signal shows a dip with a narrow peak. The manual expects about 28 °C and 90 mA.';
+    else if(n===2)m='Turn the repump on. The lock uses its sideband.';
+    else if(n===3)m='Press Lock laser while the signal shows the peak.';
+    else if(n===4)m='Switch on the dispenser and the coils. The dispenser heats and releases rubidium, which also raises the pressure.';
+    else if(n===5){
+      if(S.blocked)m='A beam is blocked. Unblock it.';
+      else if(!S.coilsOn)m='The coils are off, so nothing pulls atoms to the center.';
+      else if(mW()<3)m='The arm power is below 3 mW. Walk mirrors 12 and 15, one at a time, until the power meter rises.';
+      else if(Math.abs(polErr())>5)m='The polarization is more than 5 degrees off. Adjust the half-wave plate 14.';
+      else if(S.dark>25&&repEff()<.6)m='Many atoms went dark. The repump is not matching, so check the lock.';
+      else if(p.d>-0.2)m='The cloud needs the laser tuned below resonance. Sweep the repump knob slowly. The window is narrow.';
+      else m='Keep sweeping the repump knob slowly. The cloud appears in a narrow window.';
+    }
+    else if(n===6)m='A cloud is trapped. Now prove it: block one beam, switch the coils off, and change the coil current. Each should change the cloud.';
+    else if(S.hold>0){m='Holding. Things will drift, so watch the power meter, the lock and the coil current.';c='ok'}
+    else m='The cloud got worse. Check the power meter, polarization, lock and coil current, and sweep the repump knob again.';
+    if(S.blocked&&n>=6&&S.cloud)m='One beam is blocked, so the cloud cannot be held along that line. That is the test working.';
+    if(!S.coilsOn&&n>=6&&S.cloud)m='The coils are off, so the atoms are no longer pulled to the center. Switch them back on.';
+  }
+  h.textContent=m;h.className=c;
+}
+function drawScope(){
+  sx.clearRect(0,0,300,84);
+  sx.strokeStyle='#26414f';sx.lineWidth=1;sx.beginPath();sx.moveTo(0,70);sx.lineTo(300,70);sx.stroke();
+  var vis=linesVisible();
+  sx.lineWidth=2;sx.strokeStyle=vis?'#7fe0a0':'#7a8b97';sx.beginPath();
+  var off=S.locked?0:((S.temp-28.7)*50+(S.cur-90.2)*2.5);
+  for(var x=0;x<=300;x++){
+    var y=70+(Math.sin(x*.7+performance.now()/90)*1.5);
+    if(vis){
+      var xx=x-150-off;
+      y=24+Math.min(40,xx*xx/700*0.0+0)+0;
+      y=64-38*Math.exp(-xx*xx/(2*55*55))+(Math.sin(x*.7+performance.now()/90)*0.8);
+      y-=16*Math.exp(-xx*xx/(2*3.2*3.2));
+    }
+    if(x===0)sx.moveTo(x,y);else sx.lineTo(x,y);
+  }
+  sx.stroke();
+  sx.fillStyle='#9fb0be';sx.font='11px sans-serif';
+  if(!S.laserOn)sx.fillText('Laser off',8,16);
+  else if(!vis)sx.fillText('No rubidium lines yet. Tune temperature, then current.',8,16);
+  else sx.fillText(S.locked?'Locked. Lock error '+(S.lockErr>=0?'+':'')+S.lockErr.toFixed(0)+' MHz':'Narrow peak inside the broad dip is what the laser locks to',8,16);
+  if(S.locked){sx.strokeStyle='#4fc3f7';sx.setLineDash([4,4]);sx.beginPath();sx.moveTo(150,22);sx.lineTo(150,70);sx.stroke();sx.setLineDash([])}
+}
+function draw(){
+  ctx.clearRect(0,0,W,W);
+  var sci=view==='sci';
+  if(sci){
+    ctx.strokeStyle='rgba(120,160,190,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(C,C,R,0,6.283);ctx.stroke();
+    ctx.strokeStyle='rgba(255,90,70,.28)';ctx.lineWidth=6;
+    [[0,C,W,C],[C,0,C,W]].forEach(function(l,ix){ctx.globalAlpha=(S.blocked&&ix===0)?0.12:(S.laserOn?1:.2);ctx.beginPath();ctx.moveTo(l[0],l[1]);ctx.lineTo(l[2],l[3]);ctx.stroke()});ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(255,120,100,.8)';ctx.font='13px sans-serif';ctx.fillText('780 nm beams (invisible)',14,C-12);
+    ctx.fillStyle='rgba(160,175,190,.8)';ctx.fillText('gray atoms are dark and cannot be pushed',14,W-14);
+  }else{
+    ctx.strokeStyle='rgba(90,110,130,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(C,C,R,0,6.283);ctx.stroke();
+    ctx.fillStyle='rgba(140,150,160,.7)';ctx.font='13px sans-serif';ctx.fillText('Camera view (false color)',14,22);
+  }
+  ctx.globalCompositeOperation='lighter';
+  for(var i=0;i<atoms.length;i++){var a=atoms[i];
+    var sp=Math.min(Math.hypot(a.vx,a.vy)/90,1);
+    if(sci){
+      var hue=190-sp*150;
+      ctx.fillStyle=a.dark?'rgba(130,140,150,.55)':'hsla('+hue+',90%,'+(62-sp*12)+'%,.9)';
+      ctx.beginPath();ctx.arc(C+a.x,C+a.y,4,0,6.283);ctx.fill();
+    }else if(!a.dark&&S.laserOn){
+      var br=.55*(1-.5*sp);
+      ctx.fillStyle='rgba(255,90,30,'+(br*.16)+')';ctx.beginPath();ctx.arc(C+a.x,C+a.y,16,0,6.283);ctx.fill();
+      ctx.fillStyle='rgba(255,200,90,'+(br*.5)+')';ctx.beginPath();ctx.arc(C+a.x,C+a.y,5,0,6.283);ctx.fill();
+    }
+  }
+  ctx.globalCompositeOperation='source-over';
+}
+function ui(p){
+  var ex=mode==='ex';
+  $('tempv').textContent=S.temp.toFixed(2)+' °C';$('curv').textContent=S.cur.toFixed(1)+' mA';
+  $('vcov').textContent=ex?(p.d>=-0.2?'too high':p.d<-2?'too low':'in range'):S.vco.toFixed(1)+' MHz';
+  $('mAv').textContent=S.mA.toFixed(2);$('mBv').textContent=S.mB.toFixed(2);$('hwv').textContent=S.hw.toFixed(1)+'°';
+  $('coilv').textContent=Ieff().toFixed(2)+' A'+(Math.abs(S.coilD)>.05?' (set '+S.coilA.toFixed(2)+')':'');
+  $('pw').textContent=S.laserOn?mW().toFixed(1)+' mW':'—';
+  $('pr').textContent=S.press.toExponential(1);
+  $('pbar').style.width=clamp(S.press/2e-7*100,0,100)+'%';
+  $('optR').textContent='Power meter on one arm: '+(S.laserOn?mW().toFixed(1)+' mW':'laser off')+'. Polarization: '+(S.laserOn?Math.abs(polErr()).toFixed(1)+'° from vertical (limit 5°)':'—')+'.';
+  $('dispT').textContent=S.disp?'Dispenser on for '+S.dispOn.toFixed(0)+' s of the 60 s limit (the manual says 5 minutes). Pressure rises while it is on.':'Dispenser off. Pressure falls slowly.';
+  $('holdT').textContent=S.hold.toFixed(1)+' s';$('best').textContent=best.toFixed(1)+' s';
+  $('hbar').style.width=Math.min(100,S.hold/(ex?5:20)*100)+'%';
+  $('nTrap').textContent=S.n;
+  $('temp').textContent=S.n>5?Math.round(S.T)+' µK':'—';
+  $('tbar').style.width=S.n>5?Math.min(100,S.T/20)+'%':'0%';
+}
+function tick(dt){
+  if(!S.ended)step(dt);
+  var p=params();hint(p);ui(p);if(mode==='tech')drawChk();
+}
+function frame(t){
+  var dt=Math.min((t-last)/1000,.05);last=t;
+  tick(dt);draw();if(mode==='tech')drawScope();
+  requestAnimationFrame(frame);
+}
+// controls
+$('mEx').onclick=function(){reset('ex')};
+$('mTech').onclick=function(){reset('tech')};
+$('again').onclick=function(){reset(mode)};
+$('vCam').onclick=function(){view='cam';$('vCam').setAttribute('aria-pressed',true);$('vSci').setAttribute('aria-pressed',false)};
+$('vSci').onclick=function(){view='sci';$('vCam').setAttribute('aria-pressed',false);$('vSci').setAttribute('aria-pressed',true)};
+$('bBox').onclick=function(){S.boxOn=!S.boxOn;if(!S.boxOn){S.laserOn=false;S.locked=false;S.repOn=false}syncControls()};
+$('bLaser').onclick=function(){S.laserOn=!S.laserOn;if(!S.laserOn){S.locked=false;S.repOn=false}syncControls()};
+$('bRep').onclick=function(){S.repOn=!S.repOn;if(!S.repOn)S.locked=false;syncControls()};
+$('bLock').onclick=function(){if(S.laserOn&&S.repOn&&linesVisible()){S.locked=true;S.lockErr=0}};
+$('bDisp').onclick=function(){S.disp=!S.disp;syncControls()};
+$('bCoil').onclick=function(){S.coilsOn=!S.coilsOn;if(S.coilsOn)S.coilsEver=true;syncControls()};
+$('bBlock').onclick=function(){S.blocked=!S.blocked;syncControls()};
+$('vM').onclick=function(){S.vco=clamp(S.vco-.5,2940,3010);$('vco').value=S.vco};
+$('vP').onclick=function(){S.vco=clamp(S.vco+.5,2940,3010);$('vco').value=S.vco};
+$('temp_s').oninput=function(){S.temp=+this.value;if(S.locked&&!linesVisible())S.locked=false};
+$('cur_s').oninput=function(){S.cur=+this.value;if(S.locked&&!linesVisible())S.locked=false};
+$('vco').oninput=function(){S.vco=+this.value};
+$('mA').oninput=function(){S.mA=+this.value};
+$('mB').oninput=function(){S.mB=+this.value};
+$('hw').oninput=function(){S.hw=+this.value};
+$('coilA').oninput=function(){S.coilA=+this.value};
+// lock button state
+setInterval(function(){
+  var b=$('bLock');b.disabled=!(S.laserOn&&S.repOn&&linesVisible());
+  b.textContent=S.locked&&Math.abs(S.lockErr)>3?'Re-lock':(S.locked?'Locked':'Lock laser');
+  if(b.textContent==='Re-lock')b.disabled=false;
+},120);
+window.__qa={drift:drift,tick:tick,get S(){return S},reset:reset,get mode(){return mode},get atoms(){return atoms},params:params,syncControls:syncControls,setBest:function(v){best=v}};
+reset('ex');requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
+
+</body></html>
