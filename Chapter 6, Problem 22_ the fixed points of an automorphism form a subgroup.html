@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 22: the fixed points of an automorphism form a subgroup</title><meta name="claude:search" content="A study page for one abstract algebra exercise from Chapter 6 on isomorphisms. It opens with a plain-words proof outline and a short proof, then a folded step-by-step learning proof with one change per line, reasons and try-this-first boxes. Like a tutor worksheet or worked solution."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style></head><body>
+<h1>Chapter 6, Problem 22</h1>
+<p class="lead">Let φ be an automorphism of a group G. Prove that H = {x ∈ G | φ(x) = x} is a subgroup of G. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<div class="intro">
+<p><strong>This page starts with a short plan (an outline), then gives two versions of the same solution.</strong></p>
+<div class="twoproofs">
+<div class="tp tp2"><h3>Proof 1: short version, closer to what you&#x27;d turn in</h3>
+<p>The argument written briefly and formally, the way it would look on homework or an exam. Start here. Try to follow each line, and notice which ones you can explain to yourself and which ones you can&#x27;t.</p></div>
+<div class="tp tp1"><h3>Proof 2: step-by-step, for learning and understanding</h3>
+<p>The same argument as a long, tutor-style walk-through. It explains why every step is there, pairs every line of symbols with a plain-English reading, and checks each idea with a concrete example. Use it for any line of Proof 1 that doesn&#x27;t make sense yet.</p></div>
+</div>
+<p><strong>How to use the triangles (▸):</strong> The outline and Proof 1 start unfolded so you can read them right away. Everything else starts folded up. Tap a title with a triangle to unfold it, and tap it again to fold it back up.</p>
+<ul>
+<li>Read the outline first, so you know where the solution is going.</li>
+<li>Then read Proof 1.</li>
+<li>If a line in Proof 1 is unclear, find the matching section in Proof 2 and unfold just that part.</li>
+<li>Inside Proof 2, sections hold smaller parts (vocabulary words, checklist items, numbered steps) that unfold on their own. Open only what you need, and leave the rest folded.</li>
+</ul>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">In Proof 1, the reasons in square brackets, like [Theorem 2.3], name the earlier fact used at that exact step. Each one is explained in Proof 2, in a folded Detour box at the exact step where it is first needed: what it says, why it's true, and why we need it.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">"Try this first" boxes are questions to think about before reading the answer under them.</p>
+<p class="refs"><strong>Book references:</strong> Theorem 3.2 (Two-Step Subgroup Test), Theorem 6.2 properties 1 and 2 (identity and powers cross an isomorphism). All checked against the 8th edition.</p>
+</div>
+
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#outline">The plan: an outline of the proof</a></li>
+<li><a href="#proof1">Proof 1: short version, closer to what you&#x27;d turn in</a></li>
+<li><a href="#proof2">Proof 2: step-by-step, for learning and understanding</a><ol><li><a href="#given">Given and to prove</a></li><li><a href="#vocab">Vocabulary: our words and the official words</a></li><li><a href="#example">One example to hold onto: Z₆ and α₅</a></li><li><a href="#story">The story of the proof, before any symbols</a></li><li><a href="#step1">Check 1: H is not empty</a></li><li><a href="#step2">Check 2: H is closed under the operation</a></li><li><a href="#step3">Check 3: H is closed under taking inverses</a></li><li><a href="#done">Conclusion</a></li></ol></li>
+</ol></nav>
+
+<div class="part" id="outline"><div class="parthead"><h2>The plan: an outline of the proof</h2><p>A map of the whole proof in plain words. Proof 1 and Proof 2 below both follow these same steps, in this same order.</p></div><details class="card" open><summary>Outline: the main steps, in order</summary><div class="cb"><ol class="outline"><li>Goal: φ is an automorphism of a group G, and H is the set of elements that φ leaves where they are (φ(x) = x). Show H is a subgroup of G.</li><li>Use the Two-Step Subgroup Test: show H is nonempty, closed under combining, and closed under undoing.</li><li>Nonempty: the identity always lands on the identity, φ(e) = e, so e is in H.</li><li>Closed under combining: if φ(a) = a and φ(b) = b, then φ(ab) = φ(a)φ(b) = ab, so ab is in H.</li><li>Closed under undoing: if φ(a) = a, then φ(a⁻¹) = (φ(a))⁻¹ = a⁻¹, so a⁻¹ is in H. All three checks pass, so H is a subgroup.</li></ol></div></details></div>
+<div class="part" id="proof1"><div class="parthead"><h2>Proof 1: short version, closer to what you&#x27;d turn in</h2>
+<p>Start here. This is about the length and style a grader expects. Proof 2 below explains every line of it.</p></div>
+<details class="card" open><summary>Short but complete proof</summary><div class="cb">
+<p><strong>Facts used</strong> (each one is explained in Proof 2, in a folded Detour box at the step where it is first needed):</p>
+<ul>
+<li>Theorem 3.2 (Two-Step Subgroup Test): H ≠ ∅, (a, b ∈ H ⇒ ab ∈ H), (a ∈ H ⇒ a⁻¹ ∈ H)  ⇒  H is a subgroup</li>
+<li>Theorem 6.2, property 1: φ(e) = e</li>
+<li>Theorem 6.2, property 2: φ(aⁿ) = (φ(a))ⁿ for every integer n</li>
+</ul>
+<p>We use the Two-Step Subgroup Test  [Theorem 3.2].</p>
+<p><strong>H is nonempty.</strong> φ(e) = e  [Theorem 6.2, property 1], so e ∈ H.</p>
+<p><strong>Closed under the operation.</strong> Let a, b ∈ H, so φ(a) = a and φ(b) = b. Then φ(ab) = φ(a)φ(b)  [φ is operation-preserving]  = ab, so ab ∈ H.</p>
+<p><strong>Closed under inverses.</strong> Let a ∈ H. Then φ(a⁻¹) = (φ(a))⁻¹  [Theorem 6.2, property 2, with n = −1]  = a⁻¹, so a⁻¹ ∈ H.</p>
+<p>Therefore H is a subgroup of G. ∎</p>
+</div></details></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>Proof 2: step-by-step, for learning and understanding</h2>
+<p>The same argument as Proof 1, built up slowly like a tutor would. Unfold only the parts of Proof 1 you want explained. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given"><summary>Given and to prove</summary><div class="cb"><p><strong>Given:</strong></p>
+<ul>
+<li>G is a group.</li>
+<li>φ is an automorphism of G: a bridge from G to G that is one-to-one, onto, and operation-preserving.</li>
+<li>H is the set of elements that φ leaves where they are:</li>
+</ul><div class="math">H = {x ∈ G | φ(x) = x}</div><div class="read"><span>Read it as:</span> "H is the set of all elements x of G such that x crosses the bridge and lands on itself." These are called the <strong>fixed points</strong> of φ ("elements φ doesn't move").</div><p><strong>To prove:</strong> H is a subgroup of G.</p><p><strong>Our plan:</strong> use the Two-Step Subgroup Test (Theorem 3.2).</p><div class="note"><div class="nt">Symbols you&#x27;ll see</div><p>∀ means "for all." ∃ means "there exists." ∈ means "is an element of." ⇒ means "implies." ≈ means "is isomorphic to," and ≉ means "is not isomorphic to." ∘ means "composed with," so (α∘β)(x) = α(β(x)), "do β, then α."</p></div></div></details><details class="card" id="vocab"><summary>Vocabulary: our words and the official words</summary><div class="cb"><details class="sub2"><summary>Identity ("do nothing")</summary><div class="sb"><p>The "do nothing" element of a group, written e (or 0 when the operation is +). Combining anything with it leaves that thing unchanged: ae = a and ea = a.</p></div></details><details class="sub2"><summary>Inverse ("undo")</summary><div class="sb"><p>a⁻¹ is the "undo" of a: doing a and then undoing it gets you back to "do nothing," so aa⁻¹ = e and a⁻¹a = e. When the operation is +, the undo of a is written −a.</p></div></details><details class="sub2"><summary>Mapping ("bridge"), domain, codomain, image</summary><div class="sb"><p>A <strong>mapping</strong> (also called a function) φ: G → H is a rule that sends each element of G to exactly one element of H. Picture a <strong>bridge over a river</strong>: G sits on one bank (the <strong>domain</strong>, where elements start) and H on the other bank (the <strong>codomain</strong>, where they land). The element φ(a) where a lands is called the <strong>image</strong> of a ("where a lands").</p></div></details><details class="sub2"><summary>Automorphism ("a perfect reshuffle of a group onto itself")</summary><div class="sb"><p>An <strong>automorphism</strong> of G is an isomorphism from G to G itself. Both banks of the bridge are the same group G. So an automorphism is a way of reshuffling the elements of G that keeps every combination rule intact.</p></div></details><details class="sub2"><summary>Subgroup ("a smaller group living inside")</summary><div class="sb"><p>A subset H of G that is a group in its own right, using the same operation as G.</p></div></details></div></details><details class="card" id="example"><summary>One example to hold onto: Z₆ and α₅</summary><div class="cb"><p>Take G = Z₆ = {0, 1, 2, 3, 4, 5} under addition mod 6, and φ = α₅, the mapping α₅(x) = 5x mod 6. It is an automorphism of Z₆: the table below shows it is one-to-one and onto (each number appears once on the bottom row), and 5(x + y) = 5x + 5y mod 6 shows it keeps addition working.</p><table class="ct"><tr><th>x</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>α₅(x)</th><td>0</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table><div class="try"><div class="tt">Try this first</div><p>Which elements does α₅ leave where they are? That set is H.</p></div><div class="ans"><div class="at">Answer</div><ul>
+<li>α₅(0) = 5 · 0 = 0, so 0 stays.</li>
+<li>α₅(3) = 5 · 3 = 15, and 15 = 3 mod 6 (15 = 12 + 3), so 3 stays.</li>
+<li>From the table, 1, 2, 4, 5 all move.</li>
+<li>So H = {0, 3}.</li>
+</ul></div><div class="note"><div class="nt">A gentle note about notation</div><p>The proof is written for a group with operation written as multiplication: ab, a⁻¹, e. In Z₆ the operation is +, so "ab" means a + b, "a⁻¹" means −a (the undo), and "e" means 0. Same ideas, different symbols.</p></div></div></details><details class="card" id="story"><summary>The story of the proof, before any symbols</summary><div class="cb"><div class="story"><p>Picture φ as a reshuffle of G. Some elements get moved, and some stay exactly where they are. H is the collection of elements that stay put. We want to show that this collection is a group in its own right, living inside G.</p><p>To prove a subset is a subgroup, the book gives a short checklist, the Two-Step Subgroup Test: the subset has something in it, combining two members gives a member, and the undo of a member is a member. We explain the test in a Detour box at the start of the checks.</p><p>Each check comes down to one idea: φ keeps the operation working. So if φ leaves a and b in place, it has to leave their combination ab in place. And if it leaves a in place, it has to leave the undo of a in place too. The facts about where φ sends the identity and undos each get a Detour box right where we use them.</p></div></div></details><details class="card" id="step1"><summary>Check 1: H is not empty</summary><div class="cb"><div class="why"><b>Why we check this:</b> the Two-Step Subgroup Test only applies to nonempty sets, so we need at least one element in H. The easiest candidate is the identity, since we know exactly where it lands.</div><details class="detour"><summary>Detour: Two-Step Subgroup Test</summary><div class="sb"><div class="why"><b>Why we stop here:</b> Before we start checking, we want to know exactly what has to be checked to show H is a subgroup. The Two-Step Subgroup Test gives the list: H is nonempty, H is closed under combining, and H is closed under undoing.</div><div class="formal"><div class="ft">What it says</div><div class="math">H ≠ ∅, (a, b ∈ H ⇒ ab ∈ H), (a ∈ H ⇒ a⁻¹ ∈ H)  ⇒  H is a subgroup</div><div class="read"><span>Read it as:</span> "a nonempty subset that is closed under combining and under undoing is a subgroup."</div></div><p><strong>Where it comes from:</strong> Theorem 3.2.</p><p><strong>Why it's true:</strong> Associativity comes from the big group. If a is in H then so are a⁻¹ and aa⁻¹ = e, so the identity is in H too.</p><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><details class="step"><summary><span class="sn">1</span><span class="badge bp">Crossing φ</span><span class="st">The identity crosses to the identity.</span></summary><div class="sb"><div class="math">φ(e) = e</div><div class="read"><span>Read it as:</span> "φ sends the do-nothing element to itself." That is Theorem 6.2, property 1.</div><details class="detour"><summary>Detour: Identity goes to identity</summary><div class="sb"><div class="why"><b>Why we stop here:</b> To show H is not empty, we want one element that φ leaves in place. The identity is the natural candidate, because an isomorphism always sends the do-nothing element to the do-nothing element.</div><div class="formal"><div class="ft">What it says</div><div class="math">φ(e) = e</div><div class="read"><span>Read it as:</span> "an isomorphism sends the do-nothing element to the do-nothing element."</div></div><p><strong>Where it comes from:</strong> Theorem 6.2, property 1.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>φ(e) = φ(ee). (ee = e, since e is the identity.)</li>
+<li>φ(ee) = φ(e)φ(e). (φ is operation-preserving.)</li>
+<li>So φ(e) = φ(e)φ(e). (Put the two lines together.)</li>
+<li>Also φ(e) = φ(e)e. (Combining with the identity changes nothing.)</li>
+<li>So φ(e)φ(e) = φ(e)e. (Both equal φ(e).)</li>
+<li>So φ(e) = e. (Theorem 2.2, Cancellation: cross out φ(e) on the left.)</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bs">Is it in H?</span><span class="st">So e is in H.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> H is exactly the elements with φ(x) = x, and e passes that test.</div><div class="math">e ∈ H</div></div></details><div class="note"><div class="nt">Concrete check</div><p>In Z₆, α₅(0) = 0, so 0 ∈ H.</p></div><div class="concl"><p><strong>H is nonempty.</strong></p></div></div></details><details class="card" id="step2"><summary>Check 2: H is closed under the operation</summary><div class="cb"><div class="formal"><div class="ft">What we need</div><p>For all a, b in H, ab ∈ H.</p><div class="read"><span>Read it as:</span> "if a and b are both left in place by φ, then so is a combined with b."</div></div><details class="step"><summary><span class="sn">1</span><span class="badge bd">Starting side: G</span><span class="st">Take any two elements a and b of H.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> the check says "for all a, b in H," so we can't pick special ones.</div><p>Being in H means φ leaves them in place:</p><div class="math">φ(a) = a  and  φ(b) = b</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Send ab across the bridge, using operation-preserving.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> we want to know where ab lands. Operation-preserving lets us cross one piece at a time.</div><div class="math">φ(ab) = φ(a)φ(b)</div><div class="read"><span>Read it as:</span> "where ab lands is where a lands, combined with where b lands."</div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bp">Crossing φ</span><span class="st">Use what we know about a and b.</span></summary><div class="sb"><div class="math">φ(a)φ(b) = ab</div><div class="read"><span>Read it as:</span> "a lands on a and b lands on b, so combined they give ab."</div></div></details><details class="step"><summary><span class="sn">4</span><span class="badge bs">Is it in H?</span><span class="st">So ab is in H.</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">φ(ab) = φ(a)φ(b)</div><div class="rs"><b>Reason:</b> Step 2: φ is operation-preserving.</div></div><div class="cl"><div class="math">φ(a)φ(b) = ab</div><div class="rs"><b>Reason:</b> Step 3: φ(a) = a and φ(b) = b, because a and b are in H.</div></div><div class="cl"><div class="math">φ(ab) = ab</div><div class="rs"><b>Reason:</b> put the two lines together.</div></div><div class="cl"><div class="math">ab ∈ H</div><div class="rs"><b>Reason:</b> definition of H: x is in H exactly when φ(x) = x.</div></div></div><div class="read"><span>Read it as:</span> "φ leaves ab in place, which is exactly the membership rule for H."</div></div></details><div class="note"><div class="nt">Concrete check</div><p>In Z₆ with H = {0, 3}: 3 + 3 = 6, and 6 = 0 mod 6, which is in H. And 0 + 3 = 3, which is in H.</p></div><div class="concl"><p><strong>H is closed under the operation.</strong></p></div></div></details><details class="card" id="step3"><summary>Check 3: H is closed under taking inverses</summary><div class="cb"><div class="formal"><div class="ft">What we need</div><p>For every a in H, a⁻¹ ∈ H.</p><div class="read"><span>Read it as:</span> "if φ leaves a in place, then φ also leaves the undo of a in place."</div></div><details class="step"><summary><span class="sn">1</span><span class="badge bd">Starting side: G</span><span class="st">Take any element a of H.</span></summary><div class="sb"><div class="math">φ(a) = a</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Send a⁻¹ across the bridge.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> isomorphisms send the undo of an element to the undo of its image (Theorem 6.2, property 2, with power −1).</div><details class="detour"><summary>Detour: Powers cross the bridge</summary><div class="sb"><div class="why"><b>Why we stop here:</b> To show the undo of a stays in H, we need to know where a⁻¹ lands. The book says the undo of a lands on the undo of where a lands.</div><div class="formal"><div class="ft">What it says</div><div class="math">φ(aⁿ) = (φ(a))ⁿ for every integer n</div><div class="read"><span>Read it as:</span> "combining a with itself n times and then crossing lands in the same place as crossing and then combining n times. (In additive notation: φ(na) = nφ(a).)"</div></div><p><strong>Where it comes from:</strong> Theorem 6.2, property 2.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Positive n: aⁿ = aa⋯a (n copies), and φ(aa⋯a) = φ(a)φ(a)⋯φ(a), using operation-preserving once for each product. That is (φ(a))ⁿ.</li>
+<li>n = −1, line 1: φ(a⁻¹)φ(a) = φ(a⁻¹a). (Operation-preserving, read backward.)</li>
+<li>n = −1, line 2: φ(a⁻¹a) = φ(e). (Definition of inverse.)</li>
+<li>n = −1, line 3: φ(e) = e. (Theorem 6.2, property 1: the identity lands on the identity.)</li>
+<li>So φ(a⁻¹) undoes φ(a), and by Theorem 2.3 (Uniqueness of Inverses), φ(a⁻¹) = (φ(a))⁻¹.</li>
+<li>Other negative powers combine these two cases.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="math">φ(a⁻¹) = (φ(a))⁻¹</div><div class="read"><span>Read it as:</span> "the undo of a lands on the undo of where a lands."</div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bp">Crossing φ</span><span class="st">Use φ(a) = a.</span></summary><div class="sb"><div class="math">(φ(a))⁻¹ = a⁻¹</div><div class="read"><span>Read it as:</span> "a lands on a, so the undo of where a lands is just the undo of a."</div></div></details><details class="step"><summary><span class="sn">4</span><span class="badge bs">Is it in H?</span><span class="st">So a⁻¹ is in H.</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">φ(a⁻¹) = (φ(a))⁻¹</div><div class="rs"><b>Reason:</b> Step 2: the undo of a lands on the undo of where a lands (Theorem 6.2, property 2).</div></div><div class="cl"><div class="math">(φ(a))⁻¹ = a⁻¹</div><div class="rs"><b>Reason:</b> Step 3: φ(a) = a, because a is in H.</div></div><div class="cl"><div class="math">φ(a⁻¹) = a⁻¹</div><div class="rs"><b>Reason:</b> put the two lines together.</div></div><div class="cl"><div class="math">a⁻¹ ∈ H</div><div class="rs"><b>Reason:</b> definition of H.</div></div></div></div></details><div class="note"><div class="nt">Concrete check</div><p>In Z₆, the undo of 3 is 3 (3 + 3 = 0), and 3 is in H. The undo of 0 is 0, also in H.</p></div><div class="concl"><p><strong>H is closed under taking inverses.</strong></p></div></div></details><details class="card" id="done"><summary>Conclusion</summary><div class="cb"><div class="concl"><p>H is nonempty, closed under the operation, and closed under inverses. By the Two-Step Subgroup Test, <strong>H is a subgroup of G.</strong> ∎</p>
+<p><strong>The whole idea in one sentence:</strong> φ respects combining and undoing, so if it leaves two elements alone, it also leaves their combination and their undos alone.</p></div><div class="note"><div class="nt">Something to notice</div><p>We never used that φ is one-to-one or onto. Only operation-preserving (and its consequences in Theorem 6.2) mattered.</p></div></div></details></div>
+
+</body></html>

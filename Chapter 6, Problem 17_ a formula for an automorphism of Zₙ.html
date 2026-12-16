@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 17: a formula for an automorphism of Zₙ</title><meta name="claude:search" content="A study page for one abstract algebra exercise from Chapter 6 on isomorphisms. It opens with a plain-words proof outline and a short proof, then a folded step-by-step learning proof with one change per line, reasons and try-this-first boxes. Like a tutor worksheet or worked solution."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style></head><body>
+<h1>Chapter 6, Problem 17</h1>
+<p class="lead">Suppose φ belongs to Aut(Zₙ) and a is relatively prime to n. If φ(a) = b, determine a formula for φ(x). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<div class="intro">
+<p><strong>This page starts with a short plan (an outline), then gives two versions of the same solution.</strong></p>
+<div class="twoproofs">
+<div class="tp tp2"><h3>Proof 1: the short answer, with a brief reason</h3>
+<p>The answer and a short reason, the way it would look on homework or an exam. Start here. Try to follow each line, and notice which ones you can explain to yourself and which ones you can&#x27;t.</p></div>
+<div class="tp tp1"><h3>Proof 2: step-by-step, how to find the answer</h3>
+<p>The same answer worked out slowly, the way a tutor would find it with you. It explains why every step is there, pairs every line of symbols with a plain-English reading, and checks each idea with a concrete example. Use it for any line of Proof 1 that doesn&#x27;t make sense yet.</p></div>
+</div>
+<p><strong>How to use the triangles (▸):</strong> The outline and Proof 1 start unfolded so you can read them right away. Everything else starts folded up. Tap a title with a triangle to unfold it, and tap it again to fold it back up.</p>
+<ul>
+<li>Read the outline first, so you know where the solution is going.</li>
+<li>Then read Proof 1.</li>
+<li>If a line in Proof 1 is unclear, find the matching section in Proof 2 and unfold just that part.</li>
+<li>Inside Proof 2, sections hold smaller parts (vocabulary words, checklist items, numbered steps) that unfold on their own. Open only what you need, and leave the rest folded.</li>
+</ul>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">In Proof 1, the reasons in square brackets, like [Theorem 2.3], name the earlier fact used at that exact step. Each one is explained in Proof 2, in a folded Detour box at the exact step where it is first needed: what it says, why it's true, and why we need it.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">"Try this first" boxes are questions to think about before reading the answer under them.</p>
+<p class="refs"><strong>Book references:</strong> Example 13 (Aut(Z₁₀): φ(k) = kφ(1)), Theorem 6.5 (Aut(Zₙ) ≈ U(n)), Chapter 2 (U(n) is a group under multiplication mod n). All checked against the 8th edition.</p>
+</div>
+
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#outline">The plan: an outline of the solution</a></li>
+<li><a href="#proof1">Proof 1: the short answer, with a brief reason</a></li>
+<li><a href="#proof2">Proof 2: step-by-step, how to find the answer</a><ol><li><a href="#given">What we're given and what we have to find</a></li><li><a href="#vocab">Vocabulary: our words and the official words</a></li><li><a href="#example">One example to hold onto: n = 10, a = 3, b = 7</a></li><li><a href="#story">The story of the solution, before any symbols</a></li><li><a href="#step1">Step 1: φ(x) = x · φ(1)</a></li><li><a href="#step2">Step 2: use what we know, φ(a) = b</a></li><li><a href="#step3">Step 3: solve for φ(1) using the undo of a</a></li><li><a href="#step4">Step 4: put it together</a></li></ol></li>
+</ol></nav>
+
+<div class="part" id="outline"><div class="parthead"><h2>The plan: an outline of the solution</h2><p>A map of the whole solution in plain words. Proof 1 and Proof 2 below both follow these same steps, in this same order.</p></div><details class="card" open><summary>Outline: the main steps, in order</summary><div class="cb"><ol class="outline"><li>Goal: φ is an automorphism of Zₙ (a reshuffle of Zₙ that keeps addition working), a shares no factor with n, and φ(a) = b. Find a formula for φ(x).</li><li>Every x in Zₙ is 1 + 1 + ⋯ + 1 (x copies), so φ(x) = x · φ(1). Everything depends on one number: φ(1), where 1 lands.</li><li>We don't know φ(1), but we know φ(a) = b. Using the formula φ(x) = x · φ(1) with x = a gives the equation a · φ(1) = b mod n.</li><li>Because gcd(a, n) = 1, a has a multiplicative undo c mod n (ac = 1 mod n). Multiply both sides by c to get φ(1) = cb mod n.</li><li>Put φ(1) = cb back into φ(x) = x · φ(1): the answer is φ(x) = cbx mod n. Check that it sends a to b.</li></ol></div></details></div>
+<div class="part" id="proof1"><div class="parthead"><h2>Proof 1: the short answer, with a brief reason</h2>
+<p>Start here. This is about the length and style a grader expects. Proof 2 below explains every line of it.</p></div>
+<details class="card" open><summary>Short answer with a brief reason</summary><div class="cb">
+<p><strong>Facts used</strong> (each one is explained in Proof 2, in a folded Detour box at the step where it is first needed):</p>
+<ul>
+<li>Example 13: φ(k) = kφ(1)</li>
+<li>Chapter 2, Example 11: U(n) = {k : 1 ≤ k &lt; n, gcd(k, n) = 1} under multiplication mod n</li>
+<li>arithmetic mod n follows the usual rules (Chapter 0): (a + b) mod n and ab mod n can be computed from a mod n and b mod n</li>
+</ul>
+<ul>
+<li>φ(x) = xφ(1) mod n for every x in Zₙ  [Example 13: 1 generates Zₙ, so x = 1 + ⋯ + 1 and φ(x) = φ(1) + ⋯ + φ(1)]</li>
+<li>In particular, b = φ(a) = aφ(1) mod n.</li>
+<li>Since gcd(a, n) = 1, a is in U(n), so there is a number c with ac = 1 mod n  [Chapter 2, Example 11: U(n) is a group under multiplication mod n]. (In U(n), c is written a⁻¹. We call it c so it isn't confused with −a, the undo of a under addition in Zₙ.)</li>
+<li>Multiply b = aφ(1) by c: cb = (ca)φ(1) = φ(1) mod n  [arithmetic mod n follows the usual rules, so it can be regrouped (Chapter 0)].</li>
+</ul>
+<p>Therefore <strong>φ(x) = cbx mod n, where ac = 1 mod n.</strong> (Check: φ(a) = cba = (ac)b = b mod n.)</p>
+<p>Example: if φ ∈ Aut(Z₁₀) and φ(3) = 7, then c = 7 (since 3 · 7 = 21 = 1 mod 10), so φ(x) = 49x = 9x mod 10. ∎</p>
+</div></details></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>Proof 2: step-by-step, how to find the answer</h2>
+<p>The same answer as Proof 1, built up slowly like a tutor would. Unfold only the parts of Proof 1 you want explained. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given"><summary>What we're given and what we have to find</summary><div class="cb"><p><strong>Given:</strong></p>
+<ul>
+<li>φ is an automorphism of Zₙ: a bridge from Zₙ to Zₙ that is one-to-one, onto, and operation-preserving.</li>
+<li>a is a number that is <strong>relatively prime</strong> to n: gcd(a, n) = 1, meaning a and n share no common factor bigger than 1.</li>
+<li>φ(a) = b: we know where a lands.</li>
+</ul><p><strong>To find:</strong> a formula for φ(x), using only a, b and n.</p><p><strong>The answer:</strong> let c be the number with <strong>ac = 1 mod n</strong> (the multiplicative undo of a mod n; in U(n) it is written a⁻¹). Then</p><div class="math">φ(x) = cbx mod n</div><div class="read"><span>Read it as:</span> "φ multiplies every element by c times b, then takes the remainder mod n."</div><div class="note"><div class="nt">Symbols you&#x27;ll see</div><p>∀ means "for all." ∃ means "there exists." ∈ means "is an element of." ⇒ means "implies." ≈ means "is isomorphic to," and ≉ means "is not isomorphic to." ∘ means "composed with," so (α∘β)(x) = α(β(x)), "do β, then α."</p></div></div></details><details class="card" id="vocab"><summary>Vocabulary: our words and the official words</summary><div class="cb"><details class="sub2"><summary>Z<sub>n</sub>, clock arithmetic (our example: Z₁₀)</summary><div class="sb"><p>Zₙ = {0, 1, 2, ..., n − 1} under addition mod n: add normally, then take the remainder after dividing by n. It works like a clock with n hours. For example, 7 + 8 = 15 = 5 mod 10.</p><p>In Zₙ the operation is +, so the identity ("do nothing") is 0, and the inverse ("undo") of a is n − a, written −a.</p></div></details><details class="sub2"><summary>Identity ("do nothing")</summary><div class="sb"><p>The "do nothing" element of a group, written e (or 0 when the operation is +). Combining anything with it leaves that thing unchanged: ae = a and ea = a.</p></div></details><details class="sub2"><summary>Mapping ("bridge"), domain, codomain, image</summary><div class="sb"><p>A <strong>mapping</strong> (also called a function) φ: G → H is a rule that sends each element of G to exactly one element of H. Picture a <strong>bridge over a river</strong>: G sits on one bank (the <strong>domain</strong>, where elements start) and H on the other bank (the <strong>codomain</strong>, where they land). The element φ(a) where a lands is called the <strong>image</strong> of a ("where a lands").</p></div></details><details class="sub2"><summary>Automorphism ("a perfect reshuffle of a group onto itself")</summary><div class="sb"><p>An <strong>automorphism</strong> of G is an isomorphism from G to G itself. Both banks of the bridge are the same group G. So an automorphism is a way of reshuffling the elements of G that keeps every combination rule intact.</p></div></details><details class="sub2"><summary>Generator ("one element that builds the whole group")</summary><div class="sb"><p>An element a <strong>generates</strong> a group G if every element of G is a, a + a, a + a + a, and so on (or the same with ×). In Zₙ, 1 is always a generator: 2 = 1 + 1, 3 = 1 + 1 + 1, and so on. Corollary 4 of Theorem 4.2 says k generates Zₙ exactly when gcd(n, k) = 1.</p></div></details><details class="sub2"><summary>U(n), the units mod n</summary><div class="sb"><p>U(n) is the set of numbers from 1 to n − 1 that share no common factor with n (their gcd with n is 1), combined by <strong>multiplication</strong> mod n. For example, U(10) = {1, 3, 7, 9}.</p><p>These are exactly the numbers that have a multiplicative "undo" mod n. For example, in U(10), 3 · 7 = 21 = 1 mod 10, so 7 undoes 3.</p></div></details><details class="sub2"><summary>Relatively prime</summary><div class="sb"><p>Two whole numbers are <strong>relatively prime</strong> when their greatest common divisor is 1. For example, 3 and 10 are relatively prime (no common factor), but 4 and 10 are not (both are even).</p></div></details><div class="note"><div class="nt">Careful: two different kinds of &quot;undo&quot;</div><p>In Zₙ the operation is +, so the group's undo of a is −a (for example, −3 = 7 in Z₁₀, because 3 + 7 = 0). But in this problem we also need the <strong>multiplicative</strong> undo of a mod n: the number c with ac = 1 mod n (for example, 3 · 7 = 21 = 1 mod 10). That c lives in U(n), where the operation is multiplication. To avoid mixing them up, we'll call it c rather than a⁻¹.</p></div></div></details><details class="card" id="example"><summary>One example to hold onto: n = 10, a = 3, b = 7</summary><div class="cb"><p>Suppose φ is an automorphism of Z₁₀ with <strong>φ(3) = 7</strong>. Here a = 3 and b = 7, and gcd(3, 10) = 1.</p><div class="try"><div class="tt">Try this first</div><p>Find a number c with 3c = 1 mod 10. Then compute cb = 7c mod 10.</p></div><div class="ans"><div class="at">Answer</div><ul>
+<li>Try c = 7: 3 · 7 = 21  [ordinary multiplication]</li>
+<li>21 = 1 mod 10  [21 = 20 + 1, so the remainder is 1]</li>
+<li>so c = 7 works</li>
+<li>cb = 7 · 7 = 49  [b = 7]</li>
+<li>49 = 9 mod 10  [49 = 40 + 9]</li>
+<li>so cb = 9, and the formula will say φ(x) = 9x mod 10</li>
+</ul></div><p>Check:</p>
+<ul>
+<li>φ(3) = 9 · 3 = 27  [the formula with x = 3]</li>
+<li>27 = 7 mod 10  [27 = 20 + 7]</li>
+<li>That matches φ(3) = 7. ✓</li>
+</ul></div></details><details class="card" id="story"><summary>The story of the solution, before any symbols</summary><div class="cb"><div class="story"><p>Zₙ is the clock with n hours, and its operation is adding mod n. An automorphism φ of Zₙ is a reshuffle of the clock that keeps addition working: where a sum lands is the sum of where the pieces land.</p><p>Here is the key observation. Every number on the clock is built from 1 by adding 1 over and over. So if we knew where 1 lands, we would know where everything lands: x lands on x copies of φ(1). The whole problem shrinks to finding one number, φ(1).</p><p>The problem doesn't hand us φ(1). It hands us φ(a) = b instead. That gives an equation, a · φ(1) = b mod n, and we want to "divide by a." On a clock you can't divide, but because a shares no factor with n, there is a number c that undoes multiplying by a (ac = 1 mod n). We stop and explain in a Detour box why that c exists, right when we need it. Multiplying by c frees φ(1), and the formula falls out.</p></div></div></details><details class="card" id="step1"><summary>Step 1: φ(x) = x · φ(1)</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bd">Starting side: Zₙ</span><span class="st">Write x as a sum of 1's.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> 1 generates Zₙ: every element is 1 added to itself some number of times.</div><div class="math">x = 1 + 1 + ⋯ + 1  (x copies)</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Cross the bridge one piece at a time.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> operation-preserving: the image of a sum is the sum of the images. This is the move from Example 13 in the book (and the proof of Theorem 6.5).</div><details class="detour"><summary>Detour: In Zₙ, everything is decided by where 1 lands</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We are trying to find where every x lands, and the book already has a shortcut for Zₙ: once you know where 1 lands, you know where everything lands. This turns the problem into finding one number, φ(1).</div><div class="formal"><div class="ft">What it says</div><div class="math">φ(k) = kφ(1)</div><div class="read"><span>Read it as:</span> "where k lands is k copies of where 1 lands."</div></div><p><strong>Where it comes from:</strong> Example 13 (and the proof of Theorem 6.5).</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>k = 1 + 1 + ⋯ + 1 (k copies). (1 generates Zₙ.)</li>
+<li>φ(k) = φ(1) + φ(1) + ⋯ + φ(1). (Operation-preserving, once for each plus sign.)</li>
+<li>φ(1) + ⋯ + φ(1) = kφ(1). (k copies of φ(1) is k times φ(1).)</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="chain"><div class="cl"><div class="lt">Line 1. Start with where x lands.</div><div class="math">φ(x)</div><div class="rs"><b>Reason:</b> we want to know where any x lands.</div></div><div class="cl"><div class="lt">Line 2. Write x as a sum of 1's.</div><div class="math">φ(x) = φ(1 + 1 + ⋯ + 1)</div><div class="rs"><b>Reason:</b> we just wrote x as x copies of 1, because 1 generates Zₙ.</div></div><div class="cl"><div class="lt">Line 3. Split the sum.</div><div class="math">φ(1 + 1 + ⋯ + 1) = φ(1) + φ(1) + ⋯ + φ(1)</div><div class="rs"><b>Reason:</b> φ is operation-preserving, used once for each plus sign.</div></div><div class="cl"><div class="lt">Line 4. Count the copies.</div><div class="math">φ(1) + φ(1) + ⋯ + φ(1) = x · φ(1) mod n</div><div class="rs"><b>Reason:</b> adding x copies of φ(1) is x times φ(1), and we take the remainder mod n.</div></div><div class="cl"><div class="lt">Line 5. Put the lines together.</div><div class="math">φ(x) = x · φ(1) mod n</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><div class="read"><span>Read it as:</span> "where x lands is x copies of where 1 lands." Adding φ(1) to itself x times is the same as multiplying by x, then taking the remainder mod n.</div></div></details><div class="concl"><p>So <strong>φ is decided by φ(1)</strong>. The problem doesn't tell us φ(1), though. It tells us φ(a). Our job is to work back from a to 1.</p></div></div></details><details class="card" id="step2"><summary>Step 2: use what we know, φ(a) = b</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bp">Crossing φ</span><span class="st">Use the formula φ(x) = x · φ(1) from Step 1, with x = a.</span></summary><div class="sb"><div class="math">φ(a) = a · φ(1)</div><div class="read"><span>Read it as:</span> "a lands on a times where 1 lands."</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bs">Landing side: Zₙ</span><span class="st">Use the given fact φ(a) = b.</span></summary><div class="sb"><div class="math">a · φ(1) = b mod n</div><div class="read"><span>Read it as:</span> "a times the unknown φ(1) equals b, mod n."</div><p>Example: 3 · φ(1) = 7 mod 10.</p></div></details><div class="concl"><p>This is an equation for the unknown φ(1). We need to "divide by a," but in arithmetic mod n we can't divide. We multiply by the undo of a instead.</p></div></div></details><details class="card" id="step3"><summary>Step 3: solve for φ(1) using the undo of a</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bp">Arithmetic mod n</span><span class="st">The multiplicative undo c of a exists.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> since gcd(a, n) = 1, a is an element of U(n). U(n) is a group under multiplication mod n, so a has an inverse c in U(n), with ac = 1 mod n.</div><details class="detour"><summary>Detour: U(n) is a group</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We need to undo "multiply by a" in the equation a · φ(1) = b. Arithmetic mod n has no division, so we need a number c with ac = 1 mod n. The fact that U(n) is a group says this c exists whenever gcd(a, n) = 1.</div><div class="formal"><div class="ft">What it says</div><div class="math">U(n) = {k : 1 ≤ k &lt; n, gcd(k, n) = 1} under multiplication mod n</div><div class="read"><span>Read it as:</span> "the numbers sharing no factor with n can all be undone by multiplication mod n."</div></div><p><strong>Where it comes from:</strong> Chapter 2, Example 11.</p><p><strong>Why it's true:</strong> The book shows each such k has a multiplicative inverse mod n (using gcd(k, n) = 1 and Chapter 0), and that products of such numbers stay relatively prime to n.</p><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="math">ac = 1 mod n</div><div class="read"><span>Read it as:</span> "multiplying by c undoes multiplying by a."</div><p>Example: 3 · 7 = 21, and 21 = 1 mod 10. So c = 7.</p><div class="note"><div class="nt">Why we need gcd(a, n) = 1</div><p>If a shared a factor with n, there would be no such c. For example, 2 has no undo mod 10: 2c is always even, and an even number can't leave remainder 1 after dividing by 10.</p></div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Arithmetic mod n</span><span class="st">Multiply both sides of a · φ(1) = b by c.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> multiplying both sides of an equation by the same number keeps them equal, and c cancels the a.</div><div class="chain"><div class="cl"><div class="math">c · (a · φ(1)) = c · b mod n</div><div class="rs"><b>Reason:</b> multiply both sides of a · φ(1) = b by c.</div></div></div><div class="chain"><div class="cl"><div class="lt">Line 1. Simplify the left side.</div><div class="math">c · (a · φ(1))</div><div class="rs"><b>Reason:</b> the left side.</div></div><div class="cl"><div class="lt">Line 2. Regroup.</div><div class="math">c · (a · φ(1)) = (c · a) · φ(1)</div><div class="rs"><b>Reason:</b> multiplication can be regrouped, and arithmetic mod n follows the usual rules (Chapter 0).</div><details class="detour"><summary>Detour: Arithmetic mod n behaves like ordinary arithmetic</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We are about to regroup c · (a · φ(1)) as (c · a) · φ(1). That is fine for ordinary numbers, and this Detour explains why it stays fine when we take remainders mod n.</div><div class="formal"><div class="ft">What it says</div><div class="math">(a + b) mod n and ab mod n can be computed from a mod n and b mod n</div><div class="read"><span>Read it as:</span> "you may reduce mod n before or after adding and multiplying, and the distributive law k(a + b) = ka + kb still holds."</div></div><p><strong>Where it comes from:</strong> Chapter 0 shows that adding and multiplying mod n follow the same rules as ordinary arithmetic (the book checks this in a Chapter 0 exercise). Here is why.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Two numbers are equal mod n when they differ by a multiple of n.</li>
+<li>If a and a′ differ by a multiple of n, then a + b and a′ + b differ by that same multiple, and ab and a′b differ by b times that multiple, which is still a multiple of n.</li>
+<li>So we can reduce mod n before or after adding or multiplying, and get the same answer. That means the ordinary rules (regrouping, the distributive law) still hold mod n.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details></div><div class="cl"><div class="lt">Line 3. Replace c · a with 1.</div><div class="math">(c · a) · φ(1) = 1 · φ(1)</div><div class="rs"><b>Reason:</b> c is the multiplicative undo of a, so ac = 1 mod n; and ca = ac, because multiplication mod n can be done in either order.</div></div><div class="cl"><div class="lt">Line 4. Remove the 1.</div><div class="math">1 · φ(1) = φ(1)</div><div class="rs"><b>Reason:</b> multiplying by 1 changes nothing.</div></div><div class="cl"><div class="lt">Line 5. Put the lines together.</div><div class="math">c · (a · φ(1)) = φ(1)</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><p>So φ(1) = cb mod n.</p><div class="read"><span>Read it as:</span> "where 1 lands is c times b."</div><p>Example: φ(1) = 7 · 7 = 49, and 49 = 9 mod 10. So φ(1) = 9.</p></div></details><div class="concl"><p>Now we know where 1 lands: <strong>φ(1) = cb mod n</strong>.</p></div></div></details><details class="card" id="step4"><summary>Step 4: put it together</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bp">Crossing φ</span><span class="st">Put φ(1) = cb into the formula φ(x) = x · φ(1).</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="lt">Line 1. Start with where x lands.</div><div class="math">φ(x)</div><div class="rs"><b>Reason:</b> where any x lands.</div></div><div class="cl"><div class="lt">Line 2. Use the formula from Step 1.</div><div class="math">φ(x) = x · φ(1)</div><div class="rs"><b>Reason:</b> Step 1 showed φ(x) = x · φ(1): where x lands is x copies of where 1 lands.</div></div><div class="cl"><div class="lt">Line 3. Put in φ(1).</div><div class="math">x · φ(1) = x · cb</div><div class="rs"><b>Reason:</b> Step 3 showed φ(1) = cb: where 1 lands is c times b.</div></div><div class="cl"><div class="lt">Line 4. Reorder.</div><div class="math">x · cb = cbx mod n</div><div class="rs"><b>Reason:</b> multiplication can be done in any order.</div></div><div class="cl"><div class="lt">Line 5. Put the lines together.</div><div class="math">φ(x) = cbx mod n</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><div class="read"><span>Read it as:</span> "φ multiplies every element by cb, mod n."</div><p>Example: φ(x) = 9x mod 10.</p></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bs">Landing side: Zₙ</span><span class="st">Check it gives φ(a) = b.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> a good habit: plug the given fact back in.</div><div class="chain"><div class="cl"><div class="lt">Line 1. Start with where a lands.</div><div class="math">φ(a)</div><div class="rs"><b>Reason:</b> plug x = a into our formula.</div></div><div class="cl"><div class="lt">Line 2. Use the formula.</div><div class="math">φ(a) = cba</div><div class="rs"><b>Reason:</b> φ(x) = cbx with x = a.</div></div><div class="cl"><div class="lt">Line 3. Reorder and regroup.</div><div class="math">cba = (ac)b</div><div class="rs"><b>Reason:</b> multiplication mod n can be reordered and regrouped.</div></div><div class="cl"><div class="lt">Line 4. Replace ac with 1.</div><div class="math">(ac)b = 1 · b</div><div class="rs"><b>Reason:</b> ac = 1 mod n.</div></div><div class="cl"><div class="lt">Line 5. Remove the 1.</div><div class="math">1 · b = b mod n</div><div class="rs"><b>Reason:</b> multiplying by 1 changes nothing.</div></div><div class="cl"><div class="lt">Line 6. Put the lines together.</div><div class="math">φ(a) = b mod n</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><div class="read"><span>Read it as:</span> "a lands on b, as it should."</div><p>Example: φ(3) = 9 · 3 = 27, and 27 = 7 mod 10. ✓</p></div></details><div class="concl"><p><strong>φ(x) = cbx mod n, where c is the number with ac = 1 mod n</strong> (that is, c = a⁻¹ in U(n)). ∎</p>
+<p><strong>The whole idea in one sentence:</strong> an automorphism of Zₙ is "multiply by φ(1)," and since a has a multiplicative undo mod n, we can recover φ(1) from φ(a) = b.</p></div></div></details></div>
+
+</body></html>

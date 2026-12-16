@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 23: the smallest cyclic group containing copies of Z₁₂ and Z₂₀</title><meta name="claude:search" content="A study page for one abstract algebra exercise from Chapter 6 on isomorphisms. It opens with a plain-words proof outline and a short proof, then a folded step-by-step learning proof with one change per line, reasons and try-this-first boxes. Like a tutor worksheet or worked solution."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style></head><body>
+<h1>Chapter 6, Problem 23</h1>
+<p class="lead">Give an example of a cyclic group of smallest order that contains a subgroup isomorphic to Z₁₂ and a subgroup isomorphic to Z₂₀. No need to prove anything, but explain your reasoning. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<div class="intro">
+<p><strong>This page starts with a short plan (an outline), then gives two versions of the same solution.</strong></p>
+<div class="twoproofs">
+<div class="tp tp2"><h3>Proof 1: the short answer, with a brief reason</h3>
+<p>The answer and a short reason, the way it would look on homework or an exam. Start here. Try to follow each line, and notice which ones you can explain to yourself and which ones you can&#x27;t.</p></div>
+<div class="tp tp1"><h3>Proof 2: step-by-step, how to find the answer</h3>
+<p>The same answer worked out slowly, the way a tutor would find it with you. It explains why every step is there, pairs every line of symbols with a plain-English reading, and checks each idea with a concrete example. Use it for any line of Proof 1 that doesn&#x27;t make sense yet.</p></div>
+</div>
+<p><strong>How to use the triangles (▸):</strong> The outline and Proof 1 start unfolded so you can read them right away. Everything else starts folded up. Tap a title with a triangle to unfold it, and tap it again to fold it back up.</p>
+<ul>
+<li>Read the outline first, so you know where the solution is going.</li>
+<li>Then read Proof 1.</li>
+<li>If a line in Proof 1 is unclear, find the matching section in Proof 2 and unfold just that part.</li>
+<li>Inside Proof 2, sections hold smaller parts (vocabulary words, checklist items, numbered steps) that unfold on their own. Open only what you need, and leave the rest folded.</li>
+</ul>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">In Proof 1, the reasons in square brackets, like [Theorem 2.3], name the earlier fact used at that exact step. Each one is explained in Proof 2, in a folded Detour box at the exact step where it is first needed: what it says, why it's true, and why we need it.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">"Try this first" boxes are questions to think about before reading the answer under them.</p>
+<p class="refs"><strong>Book references:</strong> Theorem 4.3 (Fundamental Theorem of Cyclic Groups), Example 2 of Chapter 6 (every cyclic group of order n is isomorphic to Zₙ). All checked against the 8th edition.</p>
+</div>
+
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#outline">The plan: an outline of the solution</a></li>
+<li><a href="#proof1">Proof 1: the short answer, with a brief reason</a></li>
+<li><a href="#proof2">Proof 2: step-by-step, how to find the answer</a><ol><li><a href="#given">What we're given and what we have to find</a></li><li><a href="#vocab">Vocabulary: our words and the official words</a></li><li><a href="#story">The story of the solution, before any symbols</a></li><li><a href="#step1">Step 1: what size can the cyclic group be?</a></li><li><a href="#step2">Step 2: Z₆₀ contains a copy of Z₁₂</a></li><li><a href="#step3">Step 3: Z₆₀ contains a copy of Z₂₀</a></li><li><a href="#done">Conclusion</a></li></ol></li>
+</ol></nav>
+
+<div class="part" id="outline"><div class="parthead"><h2>The plan: an outline of the solution</h2><p>A map of the whole solution in plain words. Proof 1 and Proof 2 below both follow these same steps, in this same order.</p></div><details class="card" open><summary>Outline: the main steps, in order</summary><div class="cb"><ol class="outline"><li>Goal: find the cyclic group with the fewest elements that has a subgroup that is a copy of Z₁₂ and a subgroup that is a copy of Z₂₀.</li><li>Every cyclic group with n elements is a renamed Zₙ, so we only need to find the right n.</li><li>In Zₙ, the size of every subgroup divides n. So 12 must divide n and 20 must divide n: n is a common multiple of 12 and 20, so n is at least lcm(12, 20) = 60.</li><li>Check that 60 works: in Z₆₀, ⟨5⟩ (the multiples of 5) has 12 elements and is a copy of Z₁₂, and ⟨3⟩ (the multiples of 3) has 20 elements and is a copy of Z₂₀.</li><li>Answer: Z₆₀.</li></ol></div></details></div>
+<div class="part" id="proof1"><div class="parthead"><h2>Proof 1: the short answer, with a brief reason</h2>
+<p>Start here. This is about the length and style a grader expects. Proof 2 below explains every line of it.</p></div>
+<details class="card" open><summary>Short answer with a brief reason</summary><div class="cb">
+<p><strong>Facts used</strong> (each one is explained in Proof 2, in a folded Detour box at the step where it is first needed):</p>
+<ul>
+<li>Chapter 6, Example 2: |⟨a⟩| = n ⇒ ⟨a⟩ ≈ Zₙ;  ⟨a⟩ infinite ⇒ ⟨a⟩ ≈ Z</li>
+<li>Theorem 4.3 (Fundamental Theorem of Cyclic Groups): subgroups of ⟨a⟩ (order n) are cyclic, have order dividing n, and for each divisor k of n there is exactly one, ⟨aⁿ/ᵏ⟩</li>
+<li>Theorem 4.2: if |a| = n, then |aᵏ| = n / gcd(n, k)</li>
+</ul>
+<p><strong>The answer is Z₆₀.</strong></p>
+<p><strong>Reasoning.</strong></p>
+<ul>
+<li>Every cyclic group of order n is a renamed copy of Zₙ  [Chapter 6, Example 2], so we may look for the answer among the groups Zₙ.</li>
+<li>A subgroup isomorphic to Z₁₂ has 12 elements, and one isomorphic to Z₂₀ has 20 elements.</li>
+<li>The order of every subgroup of Zₙ divides n, and for each divisor k of n there is exactly one subgroup of order k, and it is cyclic  [Theorem 4.3, Fundamental Theorem of Cyclic Groups].</li>
+<li>So we need 12 | n and 20 | n. The smallest such n is lcm(12, 20) = 60.</li>
+</ul>
+<p>In Z₆₀, |5| = 60/gcd(60, 5) = 12 and |3| = 60/gcd(60, 3) = 20  [Theorem 4.2]. So ⟨5⟩ = {0, 5, ..., 55} is cyclic of order 12, hence isomorphic to Z₁₂, and ⟨3⟩ = {0, 3, ..., 57} is cyclic of order 20, hence isomorphic to Z₂₀  [Chapter 6, Example 2].</p>
+</div></details></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>Proof 2: step-by-step, how to find the answer</h2>
+<p>The same answer as Proof 1, built up slowly like a tutor would. Unfold only the parts of Proof 1 you want explained. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given"><summary>What we're given and what we have to find</summary><div class="cb"><p><strong>To find:</strong> a cyclic group of the smallest possible order (number of elements) that contains a subgroup isomorphic to Z₁₂ and a subgroup isomorphic to Z₂₀.</p><p><strong>The answer:</strong> Z₆₀. Its subgroup ⟨5⟩ = {0, 5, 10, ..., 55} is isomorphic to Z₁₂, and its subgroup ⟨3⟩ = {0, 3, 6, ..., 57} is isomorphic to Z₂₀. No smaller cyclic group works, because its order must be a multiple of both 12 and 20, and the smallest such number is lcm(12, 20) = 60.</p><p>The book says no proof is needed, only an explanation. But we'll still explain every step, so it's clear <em>why</em> 60 is right.</p><div class="note"><div class="nt">Symbols you&#x27;ll see</div><p>∀ means "for all." ∃ means "there exists." ∈ means "is an element of." ⇒ means "implies." ≈ means "is isomorphic to," and ≉ means "is not isomorphic to." ∘ means "composed with," so (α∘β)(x) = α(β(x)), "do β, then α."</p></div></div></details><details class="card" id="vocab"><summary>Vocabulary: our words and the official words</summary><div class="cb"><details class="sub2"><summary>Z<sub>n</sub>, clock arithmetic (our example: Z₆₀)</summary><div class="sb"><p>Zₙ = {0, 1, 2, ..., n − 1} under addition mod n: add normally, then take the remainder after dividing by n. It works like a clock with n hours. For example, 50 + 15 = 65 = 5 mod 60.</p><p>In Zₙ the operation is +, so the identity ("do nothing") is 0, and the inverse ("undo") of a is n − a, written −a.</p></div></details><details class="sub2"><summary>Cyclic group ("built from one element")</summary><div class="sb"><p>A group G is <strong>cyclic</strong> if one element a generates the whole thing: every element is a combined with itself some number of times. We write G = ⟨a⟩. Zₙ is cyclic, generated by 1.</p></div></details><details class="sub2"><summary>⟨a⟩, the subgroup generated by a</summary><div class="sb"><p>⟨a⟩ is everything you can get by combining a with itself over and over (and taking undos). In Z₆₀, ⟨5⟩ = {0, 5, 10, 15, ..., 55}: all multiples of 5. It has 12 elements.</p></div></details><details class="sub2"><summary>Order of a group ("how many elements")</summary><div class="sb"><p>|G| is the number of elements in G. |Z₁₂| = 12, |Z₂₀| = 20.</p></div></details><details class="sub2"><summary>Least common multiple, lcm ("the first number both divide")</summary><div class="sb"><p>lcm(12, 20) is the smallest positive number that is a multiple of both 12 and 20. Multiples of 12: 12, 24, 36, 48, <strong>60</strong>, ... Multiples of 20: 20, 40, <strong>60</strong>, ... So lcm(12, 20) = 60.</p></div></details></div></details><details class="card" id="story"><summary>The story of the solution, before any symbols</summary><div class="cb"><div class="story"><p>We are shopping for a cyclic group that is big enough to hold a copy of Z₁₂ and a copy of Z₂₀, and we want the smallest one. First we simplify the search: every cyclic group with n elements is just Zₙ with new names (a book fact we explain in a Detour box when we use it). So the question becomes: what is the smallest n?</p><p>Sizes are the key. Inside a cyclic group, a subgroup can only have a size that divides the size of the whole group, and every such size really does show up (the Fundamental Theorem of Cyclic Groups, also explained in a Detour box). So n has to be a multiple of 12 and a multiple of 20. The smallest number that is both is 60.</p><p>That shows nothing smaller can work. To finish, we check that 60 really does work by finding the two subgroups inside Z₆₀ and counting their elements.</p></div></div></details><details class="card" id="step1"><summary>Step 1: what size can the cyclic group be?</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bd">In Zₙ</span><span class="st">Any cyclic group of order n is just Zₙ with new names.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> Example 2 of Chapter 6. So we can look for the answer among the groups Zₙ.</div><details class="detour"><summary>Detour: Cyclic groups are copies of Zₙ or Z</summary><div class="sb"><div class="why"><b>Why we stop here:</b> The problem says "a cyclic group," which could be any cyclic group at all. The book shows every cyclic group with n elements is just Zₙ with new names, so we only need to search among the groups Zₙ. The same fact later tells us that a cyclic subgroup with 12 elements is a copy of Z₁₂.</div><div class="formal"><div class="ft">What it says</div><div class="math">|⟨a⟩| = n ⇒ ⟨a⟩ ≈ Zₙ;  ⟨a⟩ infinite ⇒ ⟨a⟩ ≈ Z</div><div class="read"><span>Read it as:</span> "a cyclic group is just Zₙ (or Z) with its elements renamed."</div></div><p><strong>Where it comes from:</strong> Chapter 6, Example 2.</p><p><strong>Why it's true:</strong> The mapping aᵏ → k is a bridge that is one-to-one, onto and operation-preserving (because aʲaᵏ = aʲ⁺ᵏ).</p><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><p>Suppose Zₙ contains a subgroup isomorphic to Z₁₂ and a subgroup isomorphic to Z₂₀.</p></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Comparing sizes</span><span class="st">Subgroup sizes must divide n.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> isomorphic groups have the same number of elements, so the first subgroup has 12 elements and the second has 20. By Theorem 4.3, the order of a subgroup of Zₙ divides n.</div><details class="detour"><summary>Detour: Fundamental Theorem of Cyclic Groups</summary><div class="sb"><div class="why"><b>Why we stop here:</b> This is the key fact of the whole problem. It tells us which subgroup sizes are possible inside Zₙ (exactly the divisors of n) and that each size comes with one cyclic subgroup.</div><div class="formal"><div class="ft">What it says</div><div class="math">subgroups of ⟨a⟩ (order n) are cyclic, have order dividing n, and for each divisor k of n there is exactly one, ⟨aⁿ/ᵏ⟩</div><div class="read"><span>Read it as:</span> "a cyclic group of order n has one subgroup of each size dividing n, and no others."</div></div><p><strong>Where it comes from:</strong> Theorem 4.3.</p><p><strong>Why it's true:</strong> Proved in the book in Chapter 4.</p><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="math">12 divides n  and  20 divides n</div><div class="read"><span>Read it as:</span> "n is a multiple of 12, and n is a multiple of 20."</div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bp">Comparing sizes</span><span class="st">So n is a common multiple of 12 and 20.</span></summary><div class="sb"><div class="try"><div class="tt">Try this first</div><p>List the multiples of 12 and of 20 until you find the first one they share.</p></div><div class="ans"><div class="at">Answer</div><p>12, 24, 36, 48, 60 and 20, 40, 60. The first one in both lists is 60.</p></div><div class="chain"><div class="cl"><div class="math">n is a common multiple of 12 and 20</div><div class="rs"><b>Reason:</b> Step 2: 12 divides n and 20 divides n.</div></div><div class="cl"><div class="math">lcm(12, 20) = 60</div><div class="rs"><b>Reason:</b> listing the multiples of 12 (12, 24, 36, 48, 60) and of 20 (20, 40, 60), the first number in both lists is 60.</div></div><div class="cl"><div class="math">n ≥ 60</div><div class="rs"><b>Reason:</b> every positive common multiple is at least the least common multiple.</div></div></div><div class="read"><span>Read it as:</span> "n is at least 60."</div><p>Another way: 12 = 2² · 3 and 20 = 2² · 5. The lcm takes each prime with its highest power: 2², 3 and 5. So lcm(12, 20) = 2² · 3 · 5, and 4 · 3 · 5 = 60.</p></div></details><div class="concl"><p><strong>No cyclic group with fewer than 60 elements can work.</strong> Next we check that 60 really does work.</p></div></div></details><details class="card" id="step2"><summary>Step 2: Z₆₀ contains a copy of Z₁₂</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bs">In Z₆₀</span><span class="st">Find the subgroup with 12 elements.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> Theorem 4.3 says Z₆₀ has exactly one subgroup of order 12, namely ⟨60/12⟩ = ⟨5⟩.</div><div class="math">⟨5⟩ = {0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55}</div><div class="read"><span>Read it as:</span> "the multiples of 5 in Z₆₀. There are 12 of them."</div><p>You can also count them with Theorem 4.2, without listing:</p><details class="detour"><summary>Detour: Order of a power in a cyclic group</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We want to count the elements of ⟨5⟩ quickly without listing them. The book has a formula for the order of an element of a cyclic group.</div><div class="formal"><div class="ft">What it says</div><div class="math">if |a| = n, then |aᵏ| = n / gcd(n, k)</div><div class="read"><span>Read it as:</span> "in Zₙ, the order of k is n divided by the biggest number dividing both n and k."</div></div><p><strong>Where it comes from:</strong> Theorem 4.2 (with its Corollaries 3 and 4 in Chapter 4).</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Proved in the book in Chapter 4.</li>
+<li>Example: in Z₆₀, gcd(60, 5) = 5, so |5| = 60/5, and 60/5 = 12.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="chain"><div class="cl"><div class="math">|5| = 60 / gcd(60, 5)</div><div class="rs"><b>Reason:</b> Theorem 4.2: in Z₆₀, the order of k is 60 divided by gcd(60, k).</div></div><div class="cl"><div class="math">60 / gcd(60, 5) = 60 / 5</div><div class="rs"><b>Reason:</b> the biggest number dividing both 60 and 5 is 5.</div></div><div class="cl"><div class="math">60 / 5 = 12</div><div class="rs"><b>Reason:</b> division.</div></div></div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bs">In Z₆₀</span><span class="st">It's cyclic with 12 elements, so it's isomorphic to Z₁₂.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> Example 2 of Chapter 6. Concretely, the bridge is k → 5k.</div><div class="math">Z₁₂ → ⟨5⟩,  k → 5k</div><div class="read"><span>Read it as:</span> "send 1 to 5, 2 to 10, and so on."</div><p>Adding mod 12 on the left matches adding mod 60 on the right. For example, with 7 and 8:</p>
+<ul>
+<li>Left side: 7 + 8 = 15, and 15 = 3 mod 12. Then 3 crosses to 5 · 3 = 15.</li>
+<li>Right side: 7 crosses to 35 and 8 crosses to 40. Then 35 + 40 = 75, and 75 = 15 mod 60.</li>
+<li>Both sides give 15. ✓</li>
+</ul></div></details></div></details><details class="card" id="step3"><summary>Step 3: Z₆₀ contains a copy of Z₂₀</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bs">In Z₆₀</span><span class="st">Find the subgroup with 20 elements.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> Theorem 4.3 (the Fundamental Theorem of Cyclic Groups) again: the subgroup of order 20 is ⟨60/20⟩ = ⟨3⟩.</div><div class="math">⟨3⟩ = {0, 3, 6, 9, ..., 57}</div><div class="read"><span>Read it as:</span> "the multiples of 3 in Z₆₀. There are 60/3 = 20 of them."</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bs">In Z₆₀</span><span class="st">It's cyclic with 20 elements, so it's isomorphic to Z₂₀.</span></summary><div class="sb"><div class="math">Z₂₀ → ⟨3⟩,  k → 3k</div><div class="read"><span>Read it as:</span> "send 1 to 3, 2 to 6, and so on."</div></div></details></div></details><details class="card" id="done"><summary>Conclusion</summary><div class="cb"><div class="concl"><p><strong>Z₆₀ is a cyclic group of smallest order containing subgroups isomorphic to Z₁₂ and Z₂₀</strong>: the subgroups ⟨5⟩ and ⟨3⟩. Any cyclic group of order 60 would also do, since they are all isomorphic to Z₆₀. ∎</p>
+<p><strong>The whole idea in one sentence:</strong> in a cyclic group, subgroups of each size dividing the order exist and no others do, so the order must be a common multiple of 12 and 20, and the smallest one is 60.</p></div><div class="note"><div class="nt">A common wrong guess</div><p>12 · 20 = 240 also works, but it isn't the smallest. 12 and 20 share the factor 4, which only needs to be counted once.</p></div></div></details></div>
+
+</body></html>

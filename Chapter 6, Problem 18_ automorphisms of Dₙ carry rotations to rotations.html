@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 18: automorphisms of Dₙ carry rotations to rotations</title><meta name="claude:search" content="A study page for one abstract algebra exercise from Chapter 6 on isomorphisms. It opens with a plain-words proof outline and a short proof, then a folded step-by-step learning proof with one change per line, reasons and try-this-first boxes. Like a tutor worksheet or worked solution."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style></head><body>
+<h1>Chapter 6, Problem 18</h1>
+<p class="lead">Let H be the subgroup of all rotations in Dₙ and let φ be an automorphism of Dₙ. Prove that φ(H) = H. (In words, an automorphism of Dₙ carries rotations to rotations.) (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<div class="intro">
+<p><strong>This page starts with a short plan (an outline), then gives two versions of the same solution.</strong></p>
+<div class="twoproofs">
+<div class="tp tp2"><h3>Proof 1: short version, closer to what you&#x27;d turn in</h3>
+<p>The argument written briefly and formally, the way it would look on homework or an exam. Start here. Try to follow each line, and notice which ones you can explain to yourself and which ones you can&#x27;t.</p></div>
+<div class="tp tp1"><h3>Proof 2: step-by-step, for learning and understanding</h3>
+<p>The same argument as a long, tutor-style walk-through. It explains why every step is there, pairs every line of symbols with a plain-English reading, and checks each idea with a concrete example. Use it for any line of Proof 1 that doesn&#x27;t make sense yet.</p></div>
+</div>
+<p><strong>How to use the triangles (▸):</strong> The outline and Proof 1 start unfolded so you can read them right away. Everything else starts folded up. Tap a title with a triangle to unfold it, and tap it again to fold it back up.</p>
+<ul>
+<li>Read the outline first, so you know where the solution is going.</li>
+<li>Then read Proof 1.</li>
+<li>If a line in Proof 1 is unclear, find the matching section in Proof 2 and unfold just that part.</li>
+<li>Inside Proof 2, sections hold smaller parts (vocabulary words, checklist items, numbered steps) that unfold on their own. Open only what you need, and leave the rest folded.</li>
+</ul>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">In Proof 1, the reasons in square brackets, like [Theorem 2.3], name the earlier fact used at that exact step. Each one is explained in Proof 2, in a folded Detour box at the exact step where it is first needed: what it says, why it's true, and why we need it.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">"Try this first" boxes are questions to think about before reading the answer under them.</p>
+<p class="refs"><strong>Book references:</strong> Chapter 1 (definition of Dₙ for n ≥ 3, and the D₄ notation R₀, R₉₀, R₁₈₀, R₂₇₀, H, V, D, D′), Theorem 6.2 properties 2 and 5 (powers and orders cross an isomorphism). All checked against the 8th edition.</p>
+</div>
+
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#outline">The plan: an outline of the proof</a></li>
+<li><a href="#proof1">Proof 1: short version, closer to what you&#x27;d turn in</a></li>
+<li><a href="#proof2">Proof 2: step-by-step, for learning and understanding</a><ol><li><a href="#given">Given and to prove</a></li><li><a href="#vocab">Vocabulary: our words and the official words</a></li><li><a href="#example">One example to hold onto: D₄, the symmetries of a square</a></li><li><a href="#story">The story of the proof, before any symbols</a></li><li><a href="#partA">Part 1: every rotation lands on a rotation (φ(H) ⊆ H)</a></li><li><a href="#partB">Part 2: φ(H) and H have the same size, so they're equal</a></li><li><a href="#whyn3">Side note: why we need n ≥ 3</a></li></ol></li>
+</ol></nav>
+
+<div class="part" id="outline"><div class="parthead"><h2>The plan: an outline of the proof</h2><p>A map of the whole proof in plain words. Proof 1 and Proof 2 below both follow these same steps, in this same order.</p></div><details class="card" open><summary>Outline: the main steps, in order</summary><div class="cb"><ol class="outline"><li>Goal: H is the set of rotations in Dₙ (the symmetries of a regular n-sided polygon, n ≥ 3), and φ is an automorphism of Dₙ. Show φ(H) = H: rotations land exactly on rotations.</li><li>Pick the smallest rotation R (by 360/n degrees). It has order n: you repeat it n times to get back to R₀. Every rotation is a power of R.</li><li>An isomorphism keeps the order of each element, so φ(R) also has order n, which is at least 3. Every flip has order 2, so φ(R) is not a flip. It must be a rotation.</li><li>Powers cross the bridge, φ(Rᵏ) = (φ(R))ᵏ, and a power of a rotation is a rotation. So every rotation lands on a rotation: φ(H) is inside H.</li><li>φ is one-to-one, so the n rotations land on n different spots. A set inside H with n elements is all of H, so φ(H) = H.</li></ol></div></details></div>
+<div class="part" id="proof1"><div class="parthead"><h2>Proof 1: short version, closer to what you&#x27;d turn in</h2>
+<p>Start here. This is about the length and style a grader expects. Proof 2 below explains every line of it.</p></div>
+<details class="card" open><summary>Short but complete proof</summary><div class="cb">
+<p><strong>Facts used</strong> (each one is explained in Proof 2, in a folded Detour box at the step where it is first needed):</p>
+<ul>
+<li>Theorem 6.2, property 5: |φ(a)| = |a|</li>
+<li>Theorem 6.2, property 2: φ(aⁿ) = (φ(a))ⁿ for every integer n</li>
+<li>Theorem 3.4: ⟨a⟩ = {aⁿ | n ∈ Z} is a subgroup of G</li>
+</ul>
+<p>(Here n ≥ 3, as in the book's definition of Dₙ.) Let R = R₃₆₀/ₙ.</p>
+<ul>
+<li>Every rotation in Dₙ is a power of R, so H = ⟨R⟩, and |H| = |R| = n  [Theorem 3.4: ⟨R⟩ is a subgroup].</li>
+<li>|φ(R)| = |R| = n ≥ 3  [Theorem 6.2, property 5: isomorphisms preserve order].</li>
+<li>Every reflection in Dₙ has order 2 (doing a flip twice does nothing), so φ(R) is not a reflection. Hence φ(R) is a rotation: φ(R) ∈ H.</li>
+<li>For any rotation Rᵏ, φ(Rᵏ) = (φ(R))ᵏ  [Theorem 6.2, property 2], and this is in H because H is a subgroup, so powers of its elements stay in it  [Theorem 3.4]. So φ(H) ⊆ H.</li>
+<li>φ is one-to-one, so the n elements of H land on n different elements: |φ(H)| = |H| = n. A subset of H with n elements is all of H.</li>
+</ul>
+<p>Therefore φ(H) = H. ∎</p>
+</div></details></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>Proof 2: step-by-step, for learning and understanding</h2>
+<p>The same argument as Proof 1, built up slowly like a tutor would. Unfold only the parts of Proof 1 you want explained. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given"><summary>Given and to prove</summary><div class="cb"><p><strong>Given:</strong></p>
+<ul>
+<li>Dₙ is the dihedral group: all the symmetries (rotations and flips) of a regular n-sided polygon. The book defines Dₙ for n ≥ 3, so n is at least 3.</li>
+<li>H is the set of all rotations in Dₙ. It is a subgroup of Dₙ.</li>
+<li>φ is an automorphism of Dₙ: a bridge from Dₙ to Dₙ that is one-to-one, onto, and operation-preserving.</li>
+</ul><p><strong>To prove:</strong> φ(H) = H.</p><div class="read"><span>Read it as:</span> "if you send every rotation across the bridge φ, the set of places they land is exactly the set of rotations again." In words: an automorphism of Dₙ carries rotations to rotations.</div><p><strong>Our plan:</strong> show two things. (1) Every rotation lands on a rotation, so φ(H) is inside H. (2) φ(H) and H have the same number of elements, so they must be equal.</p><div class="note"><div class="nt">Symbols you&#x27;ll see</div><p>∀ means "for all." ∃ means "there exists." ∈ means "is an element of." ⇒ means "implies." ≈ means "is isomorphic to," and ≉ means "is not isomorphic to." ∘ means "composed with," so (α∘β)(x) = α(β(x)), "do β, then α."</p></div></div></details><details class="card" id="vocab"><summary>Vocabulary: our words and the official words</summary><div class="cb"><details class="sub2"><summary>Dₙ, rotations and flips</summary><div class="sb"><p>Dₙ has 2n elements: n rotations and n flips (reflections). The rotations turn the polygon by a multiple of 360/n degrees. The book writes R₀, R₃₆₀/ₙ, and so on. For example, in D₄ (the square) the rotations are R₀, R₉₀, R₁₈₀, R₂₇₀.</p><p>The operation is composition: AB means "do B first, then A."</p></div></details><details class="sub2"><summary>Identity ("do nothing")</summary><div class="sb"><p>The "do nothing" element of a group, written e (or 0 when the operation is +). Combining anything with it leaves that thing unchanged: ae = a and ea = a. In Dₙ the identity is R₀, the rotation by 0°: it leaves the polygon where it is.</p></div></details><details class="sub2"><summary>Subgroup ("a smaller group living inside")</summary><div class="sb"><p>A subset of a group that is a group in its own right under the same operation. H, the rotations, is a subgroup of Dₙ: rotating and then rotating again is still a rotation, and the undo of a rotation is the rotation back.</p></div></details><details class="sub2"><summary>φ(H), the image of a set ("where the whole set lands")</summary><div class="sb"><div class="math">φ(H) = {φ(h) | h ∈ H}</div><div class="read"><span>Read it as:</span> "φ(H) is the set of all the places where the elements of H land." The bar | means "such that."</div></div></details><details class="sub2"><summary>⊆, "is inside"</summary><div class="sb"><p>A ⊆ B means every element of A is also an element of B. To prove two sets are equal, a common method is to show one is inside the other and that they have the same size (for finite sets).</p></div></details><details class="sub2"><summary>Mapping ("bridge"), domain, codomain, image</summary><div class="sb"><p>A <strong>mapping</strong> (also called a function) φ: G → H is a rule that sends each element of G to exactly one element of H. Picture a <strong>bridge over a river</strong>: G sits on one bank (the <strong>domain</strong>, where elements start) and H on the other bank (the <strong>codomain</strong>, where they land). The element φ(a) where a lands is called the <strong>image</strong> of a ("where a lands").</p></div></details><details class="sub2"><summary>Isomorphism ("a perfect renaming"), ≈</summary><div class="sb"><p>An <strong>isomorphism</strong> from G to H is a mapping φ: G → H that is:</p><ol start="1">
+<li><strong>one-to-one (injective):</strong> no two different elements land in the same place.</li>
+<li><strong>onto (surjective):</strong> every element of H gets landed on.</li>
+<li><strong>operation-preserving:</strong> φ(ab) = φ(a)φ(b). Combining first and then crossing the bridge lands in the same place as crossing first and then combining.</li>
+</ol><p>If there is an isomorphism from G to H we write <strong>G ≈ H</strong> and say G and H are <strong>isomorphic</strong>. In plain words, H is just G with its elements renamed. We write G ≉ H when there is no isomorphism at all.</p></div></details><details class="sub2"><summary>Automorphism ("a perfect reshuffle of a group onto itself")</summary><div class="sb"><p>An <strong>automorphism</strong> of G is an isomorphism from G to G itself. Both banks of the bridge are the same group G. So an automorphism is a way of reshuffling the elements of G that keeps every combination rule intact.</p></div></details><details class="sub2"><summary>Order of an element ("how many steps to get back to do-nothing")</summary><div class="sb"><p>The <strong>order</strong> of an element a, written |a|, is the smallest positive number of times you combine a with itself to reach the identity. In Z₄, |1| = 4 because 1 + 1 + 1 + 1 = 4 = 0 mod 4, and |2| = 2 because 2 + 2 = 0 mod 4.</p><p>Theorem 6.2, property 5, says an isomorphism keeps orders the same: |φ(a)| = |a|.</p></div></details></div></details><details class="card" id="example"><summary>One example to hold onto: D₄, the symmetries of a square</summary><div class="cb"><p>D₄ has 8 elements:</p><ul>
+<li><strong>Rotations:</strong> R₀, R₉₀ (rotation by 90°), R₁₈₀, R₂₇₀. These form H.</li>
+<li><strong>Flips:</strong> the book calls them H, V, D, D′ (flip across the horizontal axis, the vertical axis, and the two diagonals).</li>
+</ul><div class="note"><div class="nt">Watch out for the letter H</div><p>The book uses H both for the horizontal flip and, in this problem, for the subgroup of rotations. On this page, <strong>"the flip H"</strong> always means the horizontal flip, and <strong>"the subgroup H"</strong> always means the set of rotations {R₀, R₉₀, R₁₈₀, R₂₇₀}.</p></div><div class="try"><div class="tt">Try this first</div><p>Find the order of each element of D₄: how many times do you repeat it to get back to R₀?</p></div><div class="ans"><div class="at">Answer</div><table class="ct"><tr><th>element</th><th>R₀</th><th>R₉₀</th><th>R₁₈₀</th><th>R₂₇₀</th><th>flip H</th><th>V</th><th>D</th><th>D′</th></tr><tr><th>order</th><td>1</td><td>4</td><td>2</td><td>4</td><td>2</td><td>2</td><td>2</td><td>2</td></tr></table><p>For example, R₉₀ four times is 360°, which is R₀. Every flip done twice puts the square back, so every flip has order 2.</p></div><p>The rotation R₉₀ generates the subgroup H: R₉₀¹ = R₉₀, R₉₀² = R₁₈₀, R₉₀³ = R₂₇₀, R₉₀⁴ = R₀.</p></div></details><details class="card" id="story"><summary>The story of the proof, before any symbols</summary><div class="cb"><div class="story"><p>Dₙ has two kinds of symmetries: rotations (turning the polygon) and flips (turning it over). An automorphism φ is a reshuffle of Dₙ that keeps the operation working. We want to show it never mixes the two kinds up badly: every rotation has to land on a rotation.</p><p>How can a reshuffle tell a rotation from a flip? By counting steps. A flip done twice puts the polygon back, so every flip has order 2. But the smallest rotation R needs n steps to get back to the start, and n is at least 3. An isomorphism keeps the order of each element, so R has to land on something that also needs n steps. That can't be a flip. We stop and explain why isomorphisms keep orders in a Detour box right there.</p><p>Once R lands on a rotation, every other rotation follows, because each rotation is a power of R and powers cross the bridge (another Detour box). Last, we count: φ is one-to-one, so the n rotations land on n different rotations, which uses up all of them.</p></div></div></details><details class="card" id="partA"><summary>Part 1: every rotation lands on a rotation (φ(H) ⊆ H)</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bd">Starting side: Dₙ</span><span class="st">Name the smallest rotation, R = R₃₆₀/ₙ, and find its order.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> every rotation in Dₙ is a power of this one rotation, so if we know where R lands, we know where all the rotations land.</div><div class="math">|R₃₆₀/ₙ| = n</div><div class="read"><span>Read it as:</span> "you have to turn by 360/n degrees n times before you get back to the start." In D₄ this is |R₉₀| = 4.</div><p>And every rotation is a power of R: the rotations are R⁰ = R₀, R¹, R², ..., Rⁿ⁻¹.</p></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Cross the bridge: φ(R) has the same order as R.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> isomorphisms keep orders the same (Theorem 6.2, property 5), and φ is an automorphism, which is an isomorphism.</div><details class="detour"><summary>Detour: Orders cross the bridge</summary><div class="sb"><div class="why"><b>Why we stop here:</b> This is the key move of the whole proof. We know R has order n, which is at least 3. If isomorphisms keep orders the same, then φ(R) has order n too, and that rules out every flip, because every flip has order 2.</div><div class="formal"><div class="ft">What it says</div><div class="math">|φ(a)| = |a|</div><div class="read"><span>Read it as:</span> "an isomorphism never changes the order of an element."</div></div><p><strong>Where it comes from:</strong> Theorem 6.2, property 5.</p><p><strong>Why it's true:</strong> By property 2, φ(aⁿ) = (φ(a))ⁿ. Since φ is one-to-one and φ(e) = e, aⁿ = e exactly when (φ(a))ⁿ = e. So the smallest positive n that brings a back to e is the same one that brings φ(a) back to e.</p><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="chain"><div class="cl"><div class="math">|φ(R)| = |R|</div><div class="rs"><b>Reason:</b> Theorem 6.2, property 5: an isomorphism keeps the order of each element.</div></div><div class="cl"><div class="math">|R| = n</div><div class="rs"><b>Reason:</b> Step 1 of Part 1: you turn by 360/n degrees n times to get back to the start.</div></div><div class="cl"><div class="math">n ≥ 3</div><div class="rs"><b>Reason:</b> the book defines Dₙ only for n ≥ 3.</div></div></div><p>Putting the three lines together: |φ(R)| = n, and n ≥ 3.</p><div class="read"><span>Read it as:</span> "wherever R lands, that element also needs n steps to get back to R₀, and n is at least 3."</div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bs">Landing side: Dₙ</span><span class="st">So φ(R) can't be a flip.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> every flip has order 2 (flipping twice over the same line puts the polygon back). But φ(R) has order n, which is at least 3. An element of order at least 3 can't have order 2.</div><p>Every element of Dₙ is either a rotation or a flip. φ(R) is not a flip, so:</p><div class="math">φ(R) ∈ H</div><div class="read"><span>Read it as:</span> "R lands on a rotation."</div><div class="note"><div class="nt">Concrete check in D₄</div><p>R₉₀ has order 4. The elements of D₄ with order 4 are R₉₀ and R₂₇₀ (from the table). So φ(R₉₀) is R₉₀ or R₂₇₀. Both are rotations.</p></div></div></details><details class="step"><summary><span class="sn">4</span><span class="badge bp">Crossing φ</span><span class="st">Now every rotation lands on a rotation.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> every rotation is a power Rᵏ. Theorem 6.2 property 2 lets powers cross the bridge.</div><details class="detour"><summary>Detour: Powers cross the bridge</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We know where R lands, and every rotation is a power Rᵏ. To find where Rᵏ lands we need to know that powers cross the bridge: φ(Rᵏ) = (φ(R))ᵏ.</div><div class="formal"><div class="ft">What it says</div><div class="math">φ(aⁿ) = (φ(a))ⁿ for every integer n</div><div class="read"><span>Read it as:</span> "combining a with itself n times and then crossing lands in the same place as crossing and then combining n times. (In additive notation: φ(na) = nφ(a).)"</div></div><p><strong>Where it comes from:</strong> Theorem 6.2, property 2.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Positive n: aⁿ = aa⋯a (n copies), and φ(aa⋯a) = φ(a)φ(a)⋯φ(a), using operation-preserving once for each product. That is (φ(a))ⁿ.</li>
+<li>n = −1, line 1: φ(a⁻¹)φ(a) = φ(a⁻¹a). (Operation-preserving, read backward.)</li>
+<li>n = −1, line 2: φ(a⁻¹a) = φ(e). (Definition of inverse.)</li>
+<li>n = −1, line 3: φ(e) = e. (Theorem 6.2, property 1: the identity lands on the identity.)</li>
+<li>So φ(a⁻¹) undoes φ(a), and by Theorem 2.3 (Uniqueness of Inverses), φ(a⁻¹) = (φ(a))⁻¹.</li>
+<li>Other negative powers combine these two cases.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="math">φ(Rᵏ) = (φ(R))ᵏ</div><div class="read"><span>Read it as:</span> "where Rᵏ lands is φ(R) repeated k times."</div><p>φ(R) is a rotation, and a rotation repeated k times is still a rotation (H is a subgroup, so it's closed under the operation). So φ(Rᵏ) ∈ H for every k.</p><details class="detour"><summary>Detour: ⟨a⟩ is a subgroup</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We just found φ(Rᵏ) = (φ(R))ᵏ, a power of the rotation φ(R). To say that this is still a rotation, we use that the powers of an element always form a subgroup, so a rotation repeated k times stays among the rotations.</div><div class="formal"><div class="ft">What it says</div><div class="math">⟨a⟩ = {aⁿ | n ∈ Z} is a subgroup of G</div><div class="read"><span>Read it as:</span> "everything built from one element forms a subgroup."</div></div><p><strong>Where it comes from:</strong> Theorem 3.4.</p><p><strong>Why it's true:</strong> aᵐaⁿ = aᵐ⁺ⁿ and (aⁿ)⁻¹ = a⁻ⁿ are again powers of a.</p><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="note"><div class="nt">Concrete check in D₄</div><p>Suppose φ(R₉₀) = R₂₇₀. Where does R₁₈₀ land?</p></div><div class="chain"><div class="cl"><div class="lt">Line 1. Start with where R₁₈₀ lands.</div><div class="math">φ(R₁₈₀)</div><div class="rs"><b>Reason:</b> we want to know where R₁₈₀ lands.</div></div><div class="cl"><div class="lt">Line 2. Write R₁₈₀ as a power of R₉₀.</div><div class="math">φ(R₁₈₀) = φ(R₉₀²)</div><div class="rs"><b>Reason:</b> turning 90° twice is turning 180°.</div></div><div class="cl"><div class="lt">Line 3. Let the power cross.</div><div class="math">φ(R₉₀²) = (φ(R₉₀))²</div><div class="rs"><b>Reason:</b> Theorem 6.2, property 2.</div></div><div class="cl"><div class="lt">Line 4. Put in φ(R₉₀).</div><div class="math">(φ(R₉₀))² = R₂₇₀²</div><div class="rs"><b>Reason:</b> we supposed φ(R₉₀) = R₂₇₀.</div></div><div class="cl"><div class="lt">Line 5. Add the angles.</div><div class="math">R₂₇₀² = R₅₄₀</div><div class="rs"><b>Reason:</b> turning 270° twice is turning 540°.</div></div><div class="cl"><div class="lt">Line 6. Take the angle mod 360°.</div><div class="math">R₅₄₀ = R₁₈₀</div><div class="rs"><b>Reason:</b> 540 = 360 + 180, and a full 360° turn does nothing.</div></div><div class="cl"><div class="lt">Line 7. Put the lines together.</div><div class="math">φ(R₁₈₀) = R₁₈₀</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><p>In the same way, for R₂₇₀:</p>
+<ul>
+<li>φ(R₂₇₀) = φ(R₉₀³)  [turning 90° three times is turning 270°]</li>
+<li>φ(R₉₀³) = (φ(R₉₀))³  [Theorem 6.2, property 2]</li>
+<li>(φ(R₉₀))³ = (R₂₇₀)³  [we supposed φ(R₉₀) = R₂₇₀]</li>
+<li>(R₂₇₀)³ = R₈₁₀  [three turns of 270° add to 810°]</li>
+<li>R₈₁₀ = R₉₀  [810 = 720 + 90, and two full turns do nothing]</li>
+</ul><p>All rotations.</p></div></details><div class="concl"><p>Every rotation lands on a rotation. <strong>So φ(H) ⊆ H.</strong></p></div></div></details><details class="card" id="partB"><summary>Part 2: φ(H) and H have the same size, so they're equal</summary><div class="cb"><details class="step"><summary><span class="sn">1</span><span class="badge bd">Starting side: Dₙ</span><span class="st">Count H.</span></summary><div class="sb"><div class="math">|H| = n</div><div class="read"><span>Read it as:</span> "there are n rotations."</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Count φ(H), using one-to-one.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> φ is one-to-one, so the n different rotations land on n different places. None of them share a landing spot.</div><div class="math">|φ(H)| = n</div><div class="read"><span>Read it as:</span> "the set of landing spots also has n elements."</div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bs">Landing side: Dₙ</span><span class="st">A set inside H with as many elements as H must be all of H.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> φ(H) sits inside H (Part 1 showed every rotation lands on a rotation) and fills up n spots. H only has n spots. So there's no room left over: φ(H) uses every rotation.</div><div class="math">φ(H) = H</div><div class="read"><span>Read it as:</span> "the rotations land exactly on the rotations, all of them."</div></div></details><div class="concl"><p><strong>So φ(H) = H.</strong> An automorphism of Dₙ carries rotations to rotations. ∎</p></div></div></details><details class="card" id="whyn3"><summary>Side note: why we need n ≥ 3</summary><div class="cb"><p>The whole argument rests on Step 3 of Part 1 ("So φ(R) can't be a flip"): R has order n, flips have order 2, so R can't land on a flip. That needs n ≠ 2.</p><p>The book only defines Dₙ for n ≥ 3, so this is fine. But if you allowed n = 2 (the symmetries of a "2-gon," a line segment), the rotation R₁₈₀ and the flips would all have order 2, and there is an automorphism that swaps R₁₈₀ with a flip. So the statement really does need n ≥ 3.</p></div></details></div>
+
+</body></html>

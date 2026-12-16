@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 9: T_e is the identity and (T_g)⁻¹ = T_{g⁻¹}</title><meta name="claude:search" content="A study page for one abstract algebra exercise from Chapter 6 on isomorphisms. It opens with a plain-words proof outline and a short proof, then a folded step-by-step learning proof with one change per line, reasons and try-this-first boxes. Like a tutor worksheet or worked solution."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style></head><body>
+<h1>Chapter 6, Problem 9</h1>
+<p class="lead">In the notation of Theorem 6.1, prove that T<sub>e</sub> is the identity and that (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<div class="intro">
+<p><strong>This page starts with a short plan (an outline), then gives two versions of the same solution.</strong></p>
+<div class="twoproofs">
+<div class="tp tp2"><h3>Proof 1: short version, closer to what you&#x27;d turn in</h3>
+<p>The argument written briefly and formally, the way it would look on homework or an exam. Start here. Try to follow each line, and notice which ones you can explain to yourself and which ones you can&#x27;t.</p></div>
+<div class="tp tp1"><h3>Proof 2: step-by-step, for learning and understanding</h3>
+<p>The same argument as a long, tutor-style walk-through. It explains why every step is there, pairs every line of symbols with a plain-English reading, and checks each idea with a concrete example. Use it for any line of Proof 1 that doesn&#x27;t make sense yet.</p></div>
+</div>
+<p><strong>How to use the triangles (▸):</strong> The outline and Proof 1 start unfolded so you can read them right away. Everything else starts folded up. Tap a title with a triangle to unfold it, and tap it again to fold it back up.</p>
+<ul>
+<li>Read the outline first, so you know where the solution is going.</li>
+<li>Then read Proof 1.</li>
+<li>If a line in Proof 1 is unclear, find the matching section in Proof 2 and unfold just that part.</li>
+<li>Inside Proof 2, sections hold smaller parts (vocabulary words, checklist items, numbered steps) that unfold on their own. Open only what you need, and leave the rest folded.</li>
+</ul>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">In Proof 1, the reasons in square brackets, like [Theorem 2.3], name the earlier fact used at that exact step. Each one is explained in Proof 2, in a folded Detour box at the exact step where it is first needed: what it says, why it's true, and why we need it.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">"Try this first" boxes are questions to think about before reading the answer under them.</p>
+<p class="refs"><strong>Book references:</strong> Theorem 6.1 (Cayley's Theorem) and the computation T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub> inside its proof; Chapter 2, Example 11 (U(n)). All checked against the 8th edition.</p>
+</div>
+
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#outline">The plan: an outline of the proof</a></li>
+<li><a href="#proof1">Proof 1: short version, closer to what you&#x27;d turn in</a></li>
+<li><a href="#proof2">Proof 2: step-by-step, for learning and understanding</a><ol><li><a href="#given">Given and to prove</a></li><li><a href="#vocab">Vocabulary: our words and the official words</a></li><li><a href="#example">One example to hold onto: U(10)</a></li><li><a href="#story">The story of the proof, before any symbols</a></li><li><a href="#part1">Part 1: T<sub>e</sub> is the identity function</a></li><li><a href="#part2">Part 2: (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub></a></li><li><a href="#why">Why the book wants this</a></li></ol></li>
+</ol></nav>
+
+<div class="part" id="outline"><div class="parthead"><h2>The plan: an outline of the proof</h2><p>A map of the whole proof in plain words. Proof 1 and Proof 2 below both follow these same steps, in this same order.</p></div><details class="card" open><summary>Outline: the main steps, in order</summary><div class="cb"><ol class="outline"><li>Goal: for the functions T<sub>g</sub>(x) = gx from Cayley's Theorem, show (1) T<sub>e</sub> is the identity function and (2) the inverse of T<sub>g</sub> is T<sub>g⁻¹</sub>.</li><li>Part 1: T<sub>e</sub>(x) = ex = x for every x, so T<sub>e</sub> leaves everything where it is.</li><li>Part 2, first order: doing T<sub>g⁻¹</sub> and then T<sub>g</sub> is T<sub>gg⁻¹</sub> = T<sub>e</sub>, the identity function.</li><li>Part 2, second order: doing T<sub>g</sub> and then T<sub>g⁻¹</sub> is T<sub>g⁻¹g</sub> = T<sub>e</sub>, the identity function.</li><li>Conclude: T<sub>g⁻¹</sub> undoes T<sub>g</sub> in both orders, so (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>.</li></ol></div></details></div>
+<div class="part" id="proof1"><div class="parthead"><h2>Proof 1: short version, closer to what you&#x27;d turn in</h2>
+<p>Start here. This is about the length and style a grader expects. Proof 2 below explains every line of it.</p></div>
+<details class="card" open><summary>Short but complete proof</summary><div class="cb">
+<p><strong>Facts used</strong> (each one is explained in Proof 2, in a folded Detour box at the step where it is first needed):</p>
+<ul>
+<li>T<sub>gT</sub><sub>h</sub> = T<sub>gh</sub> (from the proof of Theorem 6.1): T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub></li>
+</ul>
+<p><strong>Part 1.</strong> For every x in G, T<sub>e</sub>(x) = ex  [definition of T<sub>g</sub>] and ex = x  [e is the identity]. So T<sub>e</sub>(x) = x for all x, and T<sub>e</sub> is the identity function ε.</p>
+<p><strong>Part 2.</strong> For g in G:</p>
+<ul>
+<li>T<sub>g</sub>T<sub>g⁻¹</sub> = T<sub>gg⁻¹</sub>  [T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub>, from the proof of Theorem 6.1], and T<sub>gg⁻¹</sub> = T<sub>e</sub>  [gg⁻¹ = e], and T<sub>e</sub> = ε  [Part 1].</li>
+<li>T<sub>g⁻¹</sub>T<sub>g</sub> = T<sub>g⁻¹g</sub>  [T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub>], and T<sub>g⁻¹g</sub> = T<sub>e</sub>  [g⁻¹g = e], and T<sub>e</sub> = ε  [Part 1].</li>
+</ul>
+<p>So T<sub>g⁻¹</sub> undoes T<sub>g</sub> from both sides, which means (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>. ∎</p>
+</div></details></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>Proof 2: step-by-step, for learning and understanding</h2>
+<p>The same argument as Proof 1, built up slowly like a tutor would. Unfold only the parts of Proof 1 you want explained. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given"><summary>Given and to prove</summary><div class="cb"><p><strong>Given:</strong> a group G. For each element g of G, Theorem 6.1 (Cayley's Theorem) defines a function T<sub>g</sub> from G to G by</p><div class="math">T<sub>g</sub>(x) = gx  for all x in G</div><div class="read"><span>Read it as:</span> "T sub g of x is g times x." In words: T<sub>g</sub> takes an element and multiplies it by g on the left.</div><p><strong>To prove:</strong></p>
+<ol start="1">
+<li>T<sub>e</sub> is the identity function, the function that leaves every element where it is.</li>
+<li>The inverse function of T<sub>g</sub> is T<sub>g⁻¹</sub>. In symbols: (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>.</li>
+</ol><p><strong>Our plan:</strong> for part 1, just compute T<sub>e</sub>(x). For part 2, show that doing T<sub>g</sub> and then T<sub>g⁻¹</sub> (in either order) gives the identity function. A function that undoes T<sub>g</sub> from both sides is the inverse of T<sub>g</sub>.</p><div class="note"><div class="nt">Symbols you&#x27;ll see</div><p>∀ means "for all." ∃ means "there exists." ∈ means "is an element of." ⇒ means "implies." ≈ means "is isomorphic to," and ≉ means "is not isomorphic to." ∘ means "composed with," so (α∘β)(x) = α(β(x)), "do β, then α."</p></div></div></details><details class="card" id="vocab"><summary>Vocabulary: our words and the official words</summary><div class="cb"><details class="sub2"><summary>Identity ("do nothing")</summary><div class="sb"><p>The "do nothing" element of a group, written e (or 0 when the operation is +). Combining anything with it leaves that thing unchanged: ae = a and ea = a. In U(10) the identity is 1.</p></div></details><details class="sub2"><summary>Inverse ("undo")</summary><div class="sb"><p>a⁻¹ is the "undo" of a: doing a and then undoing it gets you back to "do nothing," so aa⁻¹ = e and a⁻¹a = e. When the operation is +, the undo of a is written −a. In U(10) the undo of 3 is 7, because 3 · 7 = 21, and 21 = 1 mod 10.</p></div></details><details class="sub2"><summary>The identity function ε ("the do-nothing function")</summary><div class="sb"><div class="formal"><div class="ft">The formal definition</div><div class="math">ε(x) = x  for all x in G</div><div class="read"><span>Read it as:</span> "ε sends every element to itself."</div></div><p>This is the do-nothing move for functions, the way e is the do-nothing element for the group.</p></div></details><details class="sub2"><summary>Composition ("do one function, then the other")</summary><div class="sb"><div class="formal"><div class="ft">The formal definition</div><div class="math">(αβ)(x) = α(β(x))</div><div class="read"><span>Read it as:</span> "αβ means: do β first, then do α to the result." Read right to left, like the permutations in Chapter 5.</div></div><p>This is the operation in Cayley's group of functions, the way multiplication is the operation in G.</p></div></details><details class="sub2"><summary>Inverse function ("the undo function")</summary><div class="sb"><div class="formal"><div class="ft">The formal definition</div><div class="math">α⁻¹ is the function with αα⁻¹ = ε and α⁻¹α = ε</div><div class="read"><span>Read it as:</span> "α⁻¹ undoes α, whichever one you do first."</div></div><p>Two functions are the same function when they send every element to the same place. So to show two functions are equal, we check them on an arbitrary element x.</p></div></details><details class="sub2"><summary>U(n), the units mod n</summary><div class="sb"><p>U(n) is the set of numbers from 1 to n − 1 that share no common factor with n (their gcd with n is 1), combined by <strong>multiplication</strong> mod n. For example, U(10) = {1, 3, 7, 9}.</p><p>These are exactly the numbers that have a multiplicative "undo" mod n. For example, in U(10), 3 · 7 = 21 = 1 mod 10, so 7 undoes 3.</p></div></details></div></details><details class="card" id="example"><summary>One example to hold onto: U(10)</summary><div class="cb"><p>U(10) = {1, 3, 7, 9} under multiplication mod 10. Here are T₃ and T₇, written the way Gallian writes permutations (top row = input, bottom row = output):</p><table class="ct"><tr><th>x</th><th>1</th><th>3</th><th>7</th><th>9</th></tr><tr><th>T₃(x) = 3x mod 10</th><td>3</td><td>9</td><td>1</td><td>7</td></tr><tr><th>T₇(x) = 7x mod 10</th><td>7</td><td>1</td><td>9</td><td>3</td></tr><tr><th>T₁(x) = 1x</th><td>1</td><td>3</td><td>7</td><td>9</td></tr></table><div class="try"><div class="tt">Try this first</div><p>Compute T₃(7) yourself. Then: what does T₁ do to each element? And since 3⁻¹ = 7 in U(10), what should happen if you do T₃ and then T₇?</p></div><div class="ans"><div class="at">Answer</div><ul>
+<li>T₃(7) = 3 · 7 = 21, and 21 = 1 mod 10. So T₃(7) = 1.</li>
+<li>T₁ leaves every element alone: 1x = x. It is the do-nothing function.</li>
+<li>Doing T₃ and then T₇ should send every element back to where it started. Follow 3: T₃(3) = 9, then T₇(9) = 63, and 63 = 3 mod 10. Back to 3.</li>
+</ul></div></div></details><details class="card" id="story"><summary>The story of the proof, before any symbols</summary><div class="cb"><div class="story"><p>In Cayley's Theorem, each element g of a group G becomes a function T<sub>g</sub>: "multiply on the left by g." These functions are combined by doing one and then the other (composition). This problem asks for two facts about them.</p><p>Part 1: multiplying by the identity e does nothing, so T<sub>e</sub> should be the do-nothing function. We just compute T<sub>e</sub>(x) and see that it is x.</p><p>Part 2: if you multiply on the left by g, how do you get back? Multiply on the left by g⁻¹, the undo of g. So T<sub>g⁻¹</sub> should undo T<sub>g</sub>. To prove it, we need one fact: doing T<sub>h</sub> and then T<sub>g</sub> is the same as doing T<sub>gh</sub> in one step. We stop and prove that fact in a Detour box at the moment we need it. With it, "T<sub>g⁻¹</sub> then T<sub>g</sub>" becomes T<sub>gg⁻¹</sub> = T<sub>e</sub>, which is the do-nothing function from Part 1. We check both orders, because an inverse has to undo from both sides.</p></div></div></details><details class="card" id="part1"><summary>Part 1: T<sub>e</sub> is the identity function</summary><div class="cb"><div class="why"><b>Why we check this:</b> this is the first half of what the problem asks, and Part 2 will use it: "undoing T<sub>g</sub>" means "getting back to T<sub>e</sub>."</div><details class="step"><summary><span class="sn">1</span><span class="badge bd">In G</span><span class="st">Take any element x of G.</span></summary><div class="sb"><p>We want to know where T<sub>e</sub> sends x.</p></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Functions on G</span><span class="st">Compute T<sub>e</sub>(x) one change at a time.</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="lt">Line 1. Start with T<sub>e</sub> applied to x.</div><div class="math">T<sub>e</sub>(x)</div><div class="rs"><b>Reason:</b> this is the function we're studying, applied to x.</div></div><div class="cl"><div class="lt">Line 2. Use the definition of T<sub>e</sub>.</div><div class="math">T<sub>e</sub>(x) = ex</div><div class="rs"><b>Reason:</b> definition of T<sub>g</sub>, with g = e: T<sub>g</sub>(x) = gx.</div></div><div class="cl"><div class="lt">Line 3. Use what e does.</div><div class="math">ex = x</div><div class="rs"><b>Reason:</b> e is the identity of G: ex = x.</div></div><div class="cl"><div class="lt">Line 4. Put the lines together.</div><div class="math">T<sub>e</sub>(x) = x</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bp">Functions on G</span><span class="st">Compare with ε.</span></summary><div class="sb"><p>ε(x) = x as well. So T<sub>e</sub> and ε send every element x to the same place, which means they are the same function.</p></div></details><div class="note"><div class="nt">Concrete check</div><p>In U(10), e = 1, and the table above shows T₁ sends 1 → 1, 3 → 3, 7 → 7, 9 → 9.</p></div><div class="concl"><p><strong>So T<sub>e</sub> = ε, the identity function.</strong></p></div></div></details><details class="card" id="part2"><summary>Part 2: (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub></summary><div class="cb"><div class="why"><b>Why we check this:</b> we need to show T<sub>g⁻¹</sub> undoes T<sub>g</sub>. By the definition of an inverse function, that means checking both orders: T<sub>g</sub> then T<sub>g⁻¹</sub>, and T<sub>g⁻¹</sub> then T<sub>g</sub>.</div><p>We use the fact T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub>: doing T<sub>h</sub> and then T<sub>g</sub> is the same as multiplying on the left by gh. The book works this out inside its proof of Theorem 6.1, and we explain it in the Detour box right below.</p><details class="detour"><summary>Detour: Composing left-multiplications</summary><div class="sb"><div class="why"><b>Why we stop here:</b> we want to turn "do T<sub>g⁻¹</sub>, then T<sub>g</sub>" into one single function. This fact, T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub>, does exactly that. Without it we would have to redo the same computation every time.</div><div class="formal"><div class="ft">What it says</div><div class="math">T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub></div><div class="read"><span>Read it as:</span> "multiplying on the left by h and then by g is the same as multiplying on the left by gh once."</div></div><p><strong>Where it comes from:</strong> The book works this out inside its proof of Theorem 6.1 (Cayley's Theorem). Here it is line by line.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Take any x in G.</li>
+<li>(T<sub>g</sub>T<sub>h</sub>)(x) = T<sub>g</sub>(T<sub>h</sub>(x)). (Definition of composition: do T<sub>h</sub> first, then T<sub>g</sub>.)</li>
+<li>T<sub>g</sub>(T<sub>h</sub>(x)) = T<sub>g</sub>(hx). (Definition of T<sub>h</sub>.)</li>
+<li>T<sub>g</sub>(hx) = g(hx). (Definition of T<sub>g</sub>.)</li>
+<li>g(hx) = (gh)x. (Associativity.)</li>
+<li>(gh)x = T<sub>gh</sub>(x). (Definition of T<sub>gh</sub>.)</li>
+<li>This holds for every x, so T<sub>g</sub>T<sub>h</sub> and T<sub>gh</sub> are the same function.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><details class="step"><summary><span class="sn">1</span><span class="badge bp">Functions on G</span><span class="st">First order: T<sub>g</sub> T<sub>g⁻¹</sub> (do T<sub>g⁻¹</sub> first, then T<sub>g</sub>).</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="lt">Line 1. Start with the composition.</div><div class="math">T<sub>g</sub> T<sub>g⁻¹</sub></div><div class="rs"><b>Reason:</b> this is the composition we want to simplify.</div></div><div class="cl"><div class="lt">Line 2. Combine the two functions into one.</div><div class="math">T<sub>g</sub> T<sub>g⁻¹</sub> = T<sub>gg⁻¹</sub></div><div class="rs"><b>Reason:</b> T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub>, with h = g⁻¹.</div></div><div class="cl"><div class="lt">Line 3. Simplify the subscript.</div><div class="math">T<sub>gg⁻¹</sub> = T<sub>e</sub></div><div class="rs"><b>Reason:</b> definition of inverse: gg⁻¹ = e.</div></div><div class="cl"><div class="lt">Line 4. Use Part 1.</div><div class="math">T<sub>e</sub> = ε</div><div class="rs"><b>Reason:</b> Part 1 of this page showed T<sub>e</sub>(x) = ex = x for every x, so T<sub>e</sub> is the identity function ε.</div></div><div class="cl"><div class="lt">Line 5. Put the lines together.</div><div class="math">T<sub>g</sub> T<sub>g⁻¹</sub> = ε</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Functions on G</span><span class="st">Second order: T<sub>g⁻¹</sub> T<sub>g</sub> (do T<sub>g</sub> first, then T<sub>g⁻¹</sub>).</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="lt">Line 1. Start with the composition.</div><div class="math">T<sub>g⁻¹</sub> T<sub>g</sub></div><div class="rs"><b>Reason:</b> this is the other composition.</div></div><div class="cl"><div class="lt">Line 2. Combine the two functions into one.</div><div class="math">T<sub>g⁻¹</sub> T<sub>g</sub> = T<sub>g⁻¹g</sub></div><div class="rs"><b>Reason:</b> T<sub>g</sub>T<sub>h</sub> = T<sub>gh</sub>, with g⁻¹ in the first spot and g in the second.</div></div><div class="cl"><div class="lt">Line 3. Simplify the subscript.</div><div class="math">T<sub>g⁻¹g</sub> = T<sub>e</sub></div><div class="rs"><b>Reason:</b> definition of inverse: g⁻¹g = e.</div></div><div class="cl"><div class="lt">Line 4. Use Part 1.</div><div class="math">T<sub>e</sub> = ε</div><div class="rs"><b>Reason:</b> Part 1 of this page showed T<sub>e</sub>(x) = ex = x for every x, so T<sub>e</sub> is the identity function ε.</div></div><div class="cl"><div class="lt">Line 5. Put the lines together.</div><div class="math">T<sub>g⁻¹</sub> T<sub>g</sub> = ε</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bp">Functions on G</span><span class="st">Conclude.</span></summary><div class="sb"><p>T<sub>g⁻¹</sub> undoes T<sub>g</sub> from both sides. That is exactly what it means to be the inverse function of T<sub>g</sub>.</p><div class="read"><span>Read it as:</span> "Multiplying by g on the left is undone by multiplying by g⁻¹ on the left."</div></div></details><details class="step"><summary><span class="sn">4</span><span class="badge bs">Concrete check in U(10)</span><span class="st">Concrete check in U(10), with g = 3 and g⁻¹ = 7.</span></summary><div class="sb"><p>Do T₃ first, then T₇. Each element, one move per line:</p><ul>
+<li>1: T₃(1) = 3, then T₇(3) = 21 = 1 mod 10. Back to 1.</li>
+<li>3: T₃(3) = 9, then T₇(9) = 63 = 3 mod 10. Back to 3.</li>
+<li>7: T₃(7) = 21 = 1 mod 10, then T₇(1) = 7. Back to 7.</li>
+<li>9: T₃(9) = 27 = 7 mod 10, then T₇(7) = 49 = 9 mod 10. Back to 9.</li>
+</ul><p>Every element comes back to itself, so T₇T₃ = ε, as Part 2 predicts.</p></div></details><div class="concl"><p><strong>So (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>.</strong> ∎</p></div></div></details><details class="card" id="why"><summary>Why the book wants this</summary><div class="cb"><p>In Cayley's Theorem, the functions T<sub>g</sub> form a group under composition. A group needs an identity and inverses. This exercise supplies both: the identity of Cayley's group is T<sub>e</sub>, and the inverse of T<sub>g</sub> is T<sub>g⁻¹</sub>. So the group of functions copies G exactly: e goes to T<sub>e</sub>, and g⁻¹ goes to T<sub>g⁻¹</sub>.</p></div></details></div>
+
+</body></html>

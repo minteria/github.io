@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 2: Find Aut(Z)</title><meta name="claude:search" content="A study page for one abstract algebra exercise from Chapter 6 on isomorphisms. It opens with a plain-words proof outline and a short proof, then a folded step-by-step learning proof with one change per line, reasons and try-this-first boxes. Like a tutor worksheet or worked solution."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style></head><body>
+<h1>Chapter 6, Problem 2</h1>
+<p class="lead">Find Aut(Z). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<div class="intro">
+<p><strong>This page starts with a short plan (an outline), then gives two versions of the same solution.</strong></p>
+<div class="twoproofs">
+<div class="tp tp2"><h3>Proof 1: the short answer, with a brief reason</h3>
+<p>The answer and a short reason, the way it would look on homework or an exam. Start here. Try to follow each line, and notice which ones you can explain to yourself and which ones you can&#x27;t.</p></div>
+<div class="tp tp1"><h3>Proof 2: step-by-step, how to find the answer</h3>
+<p>The same answer worked out slowly, the way a tutor would find it with you. It explains why every step is there, pairs every line of symbols with a plain-English reading, and checks each idea with a concrete example. Use it for any line of Proof 1 that doesn&#x27;t make sense yet.</p></div>
+</div>
+<p><strong>How to use the triangles (▸):</strong> The outline and Proof 1 start unfolded so you can read them right away. Everything else starts folded up. Tap a title with a triangle to unfold it, and tap it again to fold it back up.</p>
+<ul>
+<li>Read the outline first, so you know where the solution is going.</li>
+<li>Then read Proof 1.</li>
+<li>If a line in Proof 1 is unclear, find the matching section in Proof 2 and unfold just that part.</li>
+<li>Inside Proof 2, sections hold smaller parts (vocabulary words, checklist items, numbered steps) that unfold on their own. Open only what you need, and leave the rest folded.</li>
+</ul>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">In Proof 1, the reasons in square brackets, like [Theorem 2.3], name the earlier fact used at that exact step. Each one is explained in Proof 2, in a folded Detour box at the exact step where it is first needed: what it says, why it's true, and why we need it.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">"Try this first" boxes are questions to think about before reading the answer under them.</p>
+<p class="refs"><strong>Book references:</strong> Theorem 6.2, properties 2 and 4; Theorem 6.4 (Aut(G) is a group); the definition of ⟨a⟩ from Chapter 3. All checked against the 8th edition.</p>
+</div>
+
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#outline">The plan: an outline of the solution</a></li>
+<li><a href="#proof1">Proof 1: the short answer, with a brief reason</a></li>
+<li><a href="#proof2">Proof 2: step-by-step, how to find the answer</a><ol><li><a href="#given">What we're given and what we have to find</a></li><li><a href="#vocab">Vocabulary: our words and the official words</a></li><li><a href="#bridge">The bridge picture for an automorphism of Z</a></li><li><a href="#story">The story of the solution, before any symbols</a></li><li><a href="#step1">Step 1: an automorphism of Z is decided by where 1 lands</a></li><li><a href="#step2">Step 2: α(1) must be 1 or −1</a></li><li><a href="#step3">Step 3: the two candidates</a></li><li><a href="#step4">Step 4: ε and β really are automorphisms</a></li><li><a href="#group">Bonus: Aut(Z) as a group</a></li></ol></li>
+</ol></nav>
+
+<div class="part" id="outline"><div class="parthead"><h2>The plan: an outline of the solution</h2><p>A map of the whole solution in plain words. Proof 1 and Proof 2 below both follow these same steps, in this same order.</p></div><details class="card" open><summary>Outline: the main steps, in order</summary><div class="cb"><ol class="outline"><li>Goal: list every automorphism of Z (every isomorphism from Z, under +, to itself), and show the list is complete.</li><li>Every integer is built from 1, so an automorphism α is completely decided by where it sends 1: α(k) = kα(1).</li><li>An automorphism sends a builder (generator) to a builder, and the only builders of Z are 1 and −1. So α(1) = 1 or α(1) = −1.</li><li>That leaves two candidates: ε(k) = k (do nothing) and β(k) = −k (flip the sign).</li><li>Check that both really are automorphisms (function, one-to-one, onto, operation-preserving).</li><li>Conclude: Aut(Z) = {ε, β}, a group with two elements, like Z₂.</li></ol></div></details></div>
+<div class="part" id="proof1"><div class="parthead"><h2>Proof 1: the short answer, with a brief reason</h2>
+<p>Start here. This is about the length and style a grader expects. Proof 2 below explains every line of it.</p></div>
+<details class="card" open><summary>Short answer with a brief reason</summary><div class="cb">
+<p><strong>Facts used</strong> (each one is explained in Proof 2, in a folded Detour box at the step where it is first needed):</p>
+<ul>
+<li>Theorem 6.2, property 2 (written with +): α(k) = kα(1) for every integer k</li>
+<li>Theorem 6.2, property 4: G = ⟨a⟩ ⇔ G = ⟨φ(a)⟩</li>
+<li>the only generators of Z are 1 and −1 (proved in Proof 2): Z = ⟨m⟩ ⇔ m = 1 or m = −1</li>
+</ul>
+<p><strong>Answer:</strong> Aut(Z) = {ε, β}, where ε(k) = k and β(k) = −k. (So Aut(Z) ≈ Z₂.)</p>
+<p><strong>Only these two.</strong> Let α be an automorphism of Z.</p>
+<ul>
+<li>α(k) = kα(1) for every integer k  [Theorem 6.2, property 2, written with +].</li>
+<li>Z = ⟨1⟩, so Z = ⟨α(1)⟩  [Theorem 6.2, property 4].</li>
+<li>The only generators of Z are 1 and −1  [if ⟨m⟩ = Z, then 1 = km, so m = ±1]. So α(1) = ±1.</li>
+<li>Hence α(k) = k or α(k) = −k.</li>
+</ul>
+<p><strong>Both are automorphisms.</strong> ε clearly is. For β: −a = −b implies a = b (one-to-one); β(−y) = y (onto); β(a + b) = −(a + b) = (−a) + (−b) = β(a) + β(b)  [distributive law] (operation-preserving).</p>
+<p>Finally ββ = ε, so Aut(Z) is a two-element group, isomorphic to Z₂. ∎</p>
+</div></details></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>Proof 2: step-by-step, how to find the answer</h2>
+<p>The same answer as Proof 1, built up slowly like a tutor would. Unfold only the parts of Proof 1 you want explained. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given"><summary>What we're given and what we have to find</summary><div class="cb"><p><strong>Given:</strong> the group Z = {..., −2, −1, 0, 1, 2, ...} under ordinary addition.</p><p><strong>To find:</strong> Aut(Z), the set of <em>all</em> automorphisms of Z.</p><p><strong>The answer:</strong> Aut(Z) = {ε, β}, where ε(k) = k (do nothing) and β(k) = −k (flip the sign). It is a group with two elements, isomorphic to Z₂.</p><p>"Find" means two jobs: (1) show there are no other automorphisms, and (2) check that each one on the list really is an automorphism.</p><div class="note"><div class="nt">Symbols you&#x27;ll see</div><p>∀ means "for all." ∃ means "there exists." ∈ means "is an element of." ⇒ means "implies." ≈ means "is isomorphic to," and ≉ means "is not isomorphic to." ∘ means "composed with," so (α∘β)(x) = α(β(x)), "do β, then α."</p></div></div></details><details class="card" id="vocab"><summary>Vocabulary: our words and the official words</summary><div class="cb"><details class="sub2"><summary>Identity ("do nothing")</summary><div class="sb"><p>The "do nothing" element of a group, written e (or 0 when the operation is +). Combining anything with it leaves that thing unchanged: ae = a and ea = a. In Z the identity is 0.</p></div></details><details class="sub2"><summary>Inverse ("undo")</summary><div class="sb"><p>a⁻¹ is the "undo" of a: doing a and then undoing it gets you back to "do nothing," so aa⁻¹ = e and a⁻¹a = e. When the operation is +, the undo of a is written −a. In Z the undo of 5 is −5.</p></div></details><details class="sub2"><summary>Mapping ("bridge"), domain, codomain, image</summary><div class="sb"><p>A <strong>mapping</strong> (also called a function) φ: G → H is a rule that sends each element of G to exactly one element of H. Picture a <strong>bridge over a river</strong>: G sits on one bank (the <strong>domain</strong>, where elements start) and H on the other bank (the <strong>codomain</strong>, where they land). The element φ(a) where a lands is called the <strong>image</strong> of a ("where a lands").</p></div></details><details class="sub2"><summary>Isomorphism ("a perfect renaming"), ≈</summary><div class="sb"><p>An <strong>isomorphism</strong> from G to H is a mapping φ: G → H that is:</p><ol start="1">
+<li><strong>one-to-one (injective):</strong> no two different elements land in the same place.</li>
+<li><strong>onto (surjective):</strong> every element of H gets landed on.</li>
+<li><strong>operation-preserving:</strong> φ(ab) = φ(a)φ(b). Combining first and then crossing the bridge lands in the same place as crossing first and then combining.</li>
+</ol><p>If there is an isomorphism from G to H we write <strong>G ≈ H</strong> and say G and H are <strong>isomorphic</strong>. In plain words, H is just G with its elements renamed. We write G ≉ H when there is no isomorphism at all.</p></div></details><details class="sub2"><summary>Automorphism ("a perfect reshuffle of a group onto itself")</summary><div class="sb"><p>An <strong>automorphism</strong> of G is an isomorphism from G to G itself. Both banks of the bridge are the same group G. So an automorphism is a way of reshuffling the elements of G that keeps every combination rule intact.</p></div></details><details class="sub2"><summary>Aut(G), the group of all automorphisms</summary><div class="sb"><p><strong>Aut(G)</strong> is the set of all automorphisms of G. Its elements are not numbers or shapes. They are mappings (reshuffles).</p><p>To combine two automorphisms α and β we use <strong>composition</strong>: αβ means "do β first, then do α." In symbols, (αβ)(x) = α(β(x)).</p><div class="read"><span>Read it as:</span> "to find where αβ sends x, first send x through β, then send that result through α." Like function composition f∘g from algebra class, we read from right to left.</div><p>Theorem 6.4 says Aut(G) is a group under composition. Its identity ("do nothing") is the identity mapping ε(x) = x, which leaves every element where it is.</p></div></details><details class="sub2"><summary>Generator ("one element that builds the whole group")</summary><div class="sb"><p>An element a <strong>generates</strong> a group G if every element of G is a, a + a, a + a + a, and so on (or the same with ×). In Zₙ, 1 is always a generator: 2 = 1 + 1, 3 = 1 + 1 + 1, and so on. Corollary 4 of Theorem 4.2 says k generates Zₙ exactly when gcd(n, k) = 1.</p></div></details><details class="sub2"><summary>kα(1), a whole number times an integer</summary><div class="sb"><p>In Z, kα(1) means α(1) added to itself k times (and for negative k, the undo of that). Since α(1) is an ordinary integer, kα(1) is just ordinary multiplication.</p></div></details></div></details><details class="card" id="bridge"><summary>The bridge picture for an automorphism of Z</summary><div class="cb"><p>An automorphism α of Z is a bridge whose two banks are <strong>both</strong> Z.</p><ul class="legend"><li><span class="badge bd">Starting side: Z</span> the copy of Z where elements start (the domain)</li><li><span class="badge bp">Crossing α</span> using the bridge: sending an element to its image</li><li><span class="badge bs">Landing side: Z</span> the copy of Z where elements land (the codomain)</li><li><span class="badge bd">In Aut(Z)</span> working with the automorphisms themselves, as elements of Aut(Z)</li></ul><div class="note"><div class="nt">Grounding reminder</div><p>Z is a group under +. Aut(Z) is a different group: its elements are mappings, and its operation is composition.</p></div></div></details><details class="card" id="story"><summary>The story of the solution, before any symbols</summary><div class="cb"><div class="story"><p>Aut(Z) is the collection of all automorphisms of Z: all the bridges from Z back to Z that pass the four checks for an isomorphism (function, one-to-one, onto, operation-preserving). "Find Aut(Z)" means two jobs: make a list, and prove nothing is missing from it.</p><p>Z is infinite, so we cannot test bridges one number at a time. The way out is that every integer is built from 1 by adding: 3 = 1 + 1 + 1. A bridge that respects + must therefore send 3 to α(1) + α(1) + α(1). So the whole bridge is decided by one number, α(1). We will stop and explain this fact, "in Z, everything is decided by where 1 lands," right where we first use it.</p><p>Next we ask which values α(1) can have. 1 builds all of Z, and an isomorphism carries a builder to a builder (Theorem 6.2, property 4). So α(1) must build all of Z too. Only 1 and −1 can do that (2 only builds the even numbers, for example). We prove both of those facts in Detour boxes at the moment we need them.</p><p>That leaves only two possible bridges: do nothing, or flip every sign. Last, we check that both really pass the four checks.</p></div></div></details><details class="card" id="step1"><summary>Step 1: an automorphism of Z is decided by where 1 lands</summary><div class="cb"><div class="why"><b>Why this step:</b> Z has infinitely many elements, so we can't check them one by one. But every integer is built from 1, so if we know α(1), we know everything.</div><div class="try"><div class="tt">Try this first</div><p>Suppose some automorphism α sends 1 to 7. Where must it send 3? Where must it send −2?</p></div><div class="ans"><div class="at">Answer</div><p>Where 3 lands:</p>
+<ul>
+<li>α(3) = α(1 + 1 + 1)  [3 is three 1's added together]</li>
+<li>α(1 + 1 + 1) = α(1) + α(1) + α(1)  [operation-preserving, one plus sign at a time]</li>
+<li>α(1) + α(1) + α(1) = 7 + 7 + 7  [α(1) = 7]</li>
+<li>7 + 7 + 7 = 21  [ordinary addition]</li>
+</ul><p>Where −2 lands:</p>
+<ul>
+<li>α(−2) = α((−1) + (−1))  [−2 is two −1's added together]</li>
+<li>α((−1) + (−1)) = α(−1) + α(−1)  [operation-preserving]</li>
+<li>α(−1) = −7  [α sends the undo of 1 to the undo of α(1): Theorem 6.2, property 2 with exponent −1]</li>
+<li>α(−1) + α(−1) = −7 + (−7)  [α(−1) = −7]</li>
+<li>−7 + (−7) = −14  [ordinary addition]</li>
+</ul><p>So α(3) = 3 · 7 and α(−2) = (−2) · 7. The pattern is α(k) = k · 7.</p></div><details class="step"><summary><span class="sn">1</span><span class="badge bp">Crossing α</span><span class="st">The general rule.</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">α(k) = kα(1)</div><div class="rs"><b>Reason:</b> the fact "in Z, everything is decided by where 1 lands" (Theorem 6.2, property 2, written with +; explained in the Detour box right below).</div><details class="detour"><summary>Detour: In Z, everything is decided by where 1 lands</summary><div class="sb"><div class="why"><b>Why we stop here:</b> Z has infinitely many elements, so we cannot check α on each one. This fact lets us know α everywhere from the single value α(1).</div><div class="formal"><div class="ft">What it says</div><div class="math">α(k) = kα(1) for every integer k</div><div class="read"><span>Read it as:</span> "once you know where 1 goes, you know where every integer goes."</div></div><p><strong>Where it comes from:</strong> Theorem 6.2, property 2 (powers cross the bridge), written with + instead of ×.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>In Z the operation is +, so the "power" 1ᵏ means 1 + 1 + ... + 1 (k times), which is k.</li>
+<li>α(k) = α(1 + 1 + ... + 1). (k is k ones added together.)</li>
+<li>α(1 + 1 + ... + 1) = α(1) + α(1) + ... + α(1). (α is operation-preserving, used k − 1 times.)</li>
+<li>α(1) + α(1) + ... + α(1) = kα(1). (k copies of α(1) added together.)</li>
+<li>For negative k, use α(−m) = −α(m), which is property 2 with a negative exponent. And α(0) = 0 by property 1.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details></div></div><div class="read"><span>Read it as:</span> "α of k equals k times α of 1."</div></div></details><div class="concl"><p><strong>So once we know α(1), we know α everywhere.</strong></p></div></div></details><details class="card" id="step2"><summary>Step 2: α(1) must be 1 or −1</summary><div class="cb"><div class="why"><b>Why this step:</b> Step 1 showed that α(k) = kα(1): once we know α(1), we know α everywhere. So we only need the possible values of α(1). Now we find out which values are allowed.</div><div class="try"><div class="tt">Try this first</div><p>Could α(1) = 2? If α(k) = 2k, which integers would get landed on? Is that onto?</p></div><div class="ans"><div class="at">Answer</div><p>No. α(k) = 2k only lands on even numbers, so 3 (for example) is never landed on. That breaks onto.</p></div><details class="step"><summary><span class="sn">1</span><span class="badge bd">Starting side: Z</span><span class="st">1 builds all of Z.</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">Z = ⟨1⟩</div><div class="rs"><b>Reason:</b> every integer is a multiple of 1, so 1 generates Z.</div></div></div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing α</span><span class="st">Carry this across the bridge.</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">Z = ⟨α(1)⟩</div><div class="rs"><b>Reason:</b> Theorem 6.2, property 4: if a generates the starting group, then φ(a) generates the landing group.</div><details class="detour"><summary>Detour: Generators cross the bridge</summary><div class="sb"><div class="why"><b>Why we stop here:</b> we know 1 builds all of Z (Z = ⟨1⟩). We need this fact to carry "1 builds Z" across the bridge α, so that α(1) has to build all of Z too.</div><div class="formal"><div class="ft">What it says</div><div class="math">G = ⟨a⟩ ⇔ G = ⟨φ(a)⟩</div><div class="read"><span>Read it as:</span> "if a builds the whole starting group, then φ(a) builds the whole landing group, and the other way around."</div></div><p><strong>Where it comes from:</strong> Theorem 6.2, property 4.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Suppose G = ⟨a⟩, so every element of G is a power aⁿ.</li>
+<li>Take any element y of the landing group. Since φ is onto, y = φ(x) for some x in G.</li>
+<li>Write x = aⁿ. (Every element of G is a power of a.)</li>
+<li>Then y = φ(aⁿ). (Replace x by aⁿ.)</li>
+<li>φ(aⁿ) = (φ(a))ⁿ. (Theorem 6.2, property 2.)</li>
+<li>So y is a power of φ(a), and φ(a) builds the whole landing group. The other direction is the same argument with φ⁻¹.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details></div></div><div class="read"><span>Read it as:</span> "α(1) must build all of Z, too."</div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bs">Landing side: Z</span><span class="st">Which integers build all of Z?</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">α(1) = 1  or  α(1) = −1</div><div class="rs"><b>Reason:</b> the fact "the only builders of Z are 1 and −1" (if ⟨m⟩ = Z, then 1 = km for some integer k, so m = ±1; explained in the Detour box right below).</div><details class="detour"><summary>Detour: The only builders of Z are 1 and −1</summary><div class="sb"><div class="why"><b>Why we stop here:</b> we just learned that α(1) builds all of Z. This fact turns "α(1) builds all of Z" into the short list α(1) = 1 or α(1) = −1.</div><div class="formal"><div class="ft">What it says</div><div class="math">Z = ⟨m⟩ ⇔ m = 1 or m = −1</div><div class="read"><span>Read it as:</span> "only 1 and −1 can build every integer by adding copies of themselves (or their undo)."</div></div><p><strong>Where it comes from:</strong> This follows from the definition of ⟨m⟩, "everything m builds" (Chapter 3); here is the short proof.</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>⟨m⟩ = {..., −2m, −m, 0, m, 2m, ...}, the multiples of m.</li>
+<li>If Z = ⟨m⟩, then 1 is in ⟨m⟩. (1 is an integer.)</li>
+<li>So 1 = km for some integer k. (Every element of ⟨m⟩ is a multiple of m.)</li>
+<li>The only integers whose product is 1 are 1 · 1 and (−1)(−1). So m = 1 or m = −1.</li>
+<li>Going back: ⟨1⟩ is all multiples of 1, which is all of Z, and ⟨−1⟩ is all multiples of −1, which is also all of Z.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details></div></div></div></details><div class="concl"><p><strong>So α(1) is 1 or −1. There are at most two automorphisms.</strong></p></div></div></details><details class="card" id="step3"><summary>Step 3: the two candidates</summary><div class="cb"><p>Put the two earlier steps together. Step 1 showed α(k) = kα(1). Step 2 showed α(1) = 1 or α(1) = −1. So we try each value of α(1) in the rule α(k) = kα(1).</p><details class="step"><summary><span class="sn">1</span><span class="badge bp">Crossing α</span><span class="st">If α(1) = 1:</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">α(k) = k · 1</div><div class="rs"><b>Reason:</b> the rule from Step 1, α(k) = kα(1), with α(1) = 1.</div></div><div class="cl"><div class="math">k · 1 = k</div><div class="rs"><b>Reason:</b> 1 times anything is itself.</div></div></div><p>So α(k) = k. This is the do-nothing mapping ε.</p></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing α</span><span class="st">If α(1) = −1:</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="math">α(k) = k · (−1)</div><div class="rs"><b>Reason:</b> the rule from Step 1, α(k) = kα(1), with α(1) = −1.</div></div><div class="cl"><div class="math">k · (−1) = −k</div><div class="rs"><b>Reason:</b> multiplying by −1 flips the sign.</div></div></div><p>So α(k) = −k. Call this mapping β.</p></div></details><div class="concl"><p><strong>Any automorphism of Z is ε or β.</strong> We still have to check that both really are automorphisms.</p></div></div></details><details class="card" id="step4"><summary>Step 4: ε and β really are automorphisms</summary><div class="cb"><details class="sub2"><summary>ε(k) = k</summary><div class="sb"><p>ε sends every integer to itself. It is a function, it is one-to-one (different inputs stay different), it is onto (each y is ε(y)), and ε(a + b) = a + b = ε(a) + ε(b). So ε is an automorphism.</p></div></details><details class="sub2"><summary>β(k) = −k: Item 1, function</summary><div class="sb"><p>For each integer k, −k is exactly one integer. So β is a function from Z to Z.</p></div></details><details class="sub2"><summary>β: Item 2, one-to-one</summary><div class="sb"><div class="formal"><div class="ft">The formal definition</div><p>For all a, b in Z, β(a) = β(b) implies a = b.</p><div class="read"><span>Read it as:</span> "no two different integers land in the same place."</div></div><div class="chain"><div class="cl"><div class="math">−a = −b</div><div class="rs"><b>Reason:</b> suppose β(a) = β(b), and use the definition of β.</div></div><div class="cl"><div class="math">(−1)(−a) = (−1)(−b)</div><div class="rs"><b>Reason:</b> multiply both sides by −1.</div></div><div class="cl"><div class="math">a = b</div><div class="rs"><b>Reason:</b> (−1)(−a) = a and (−1)(−b) = b.</div></div></div><div class="concl"><p><strong>So β is one-to-one.</strong></p></div></div></details><details class="sub2"><summary>β: Item 3, onto</summary><div class="sb"><div class="formal"><div class="ft">The formal definition</div><p>For every y in Z, there is some k in Z with β(k) = y.</p><div class="read"><span>Read it as:</span> "every integer gets landed on."</div></div><p>Take any integer y. Start from k = −y.</p><div class="chain"><div class="cl"><div class="math">β(−y) = −(−y)</div><div class="rs"><b>Reason:</b> definition of β.</div></div><div class="cl"><div class="math">−(−y) = y</div><div class="rs"><b>Reason:</b> flipping the sign twice gets you back.</div></div></div><div class="note"><div class="nt">Concrete check</div><p>To land on 4, start from −4: β(−4) = 4.</p></div><div class="concl"><p><strong>So β is onto.</strong></p></div></div></details><details class="sub2"><summary>β: Item 4, operation-preserving</summary><div class="sb"><div class="formal"><div class="ft">The formal definition</div><p>For all a, b in Z, β(a + b) = β(a) + β(b).</p><div class="read"><span>Read it as:</span> "add then flip, or flip then add: same place."</div></div><div class="chain"><div class="cl"><div class="lt">Line 1. Start with adding first, then crossing.</div><div class="math">β(a + b)</div><div class="rs"><b>Reason:</b> add first, then cross.</div></div><div class="cl"><div class="lt">Line 2. Apply β.</div><div class="math">β(a + b) = −(a + b)</div><div class="rs"><b>Reason:</b> definition of β, with k = a + b.</div></div><div class="cl"><div class="lt">Line 3. Distribute the minus sign.</div><div class="math">−(a + b) = (−a) + (−b)</div><div class="rs"><b>Reason:</b> distributive law: −(a + b) = (−1)(a + b) = (−1)a + (−1)b.</div></div><div class="cl"><div class="lt">Line 4. Recognize β(a) and β(b).</div><div class="math">(−a) + (−b) = β(a) + β(b)</div><div class="rs"><b>Reason:</b> definition of β: −a = β(a), −b = β(b).</div></div><div class="cl"><div class="lt">Line 5. Put the lines together.</div><div class="math">β(a + b) = β(a) + β(b)</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><div class="note"><div class="nt">Concrete check</div><p>With a = 5 and b = −2:</p>
+<ul>
+<li>Left side: 5 + (−2) = 3, and β(3) = −3.</li>
+<li>Right side: β(5) = −5 and β(−2) = 2, and −5 + 2 = −3.</li>
+<li>Both sides are −3.</li>
+</ul></div><div class="concl"><p><strong>So β is operation-preserving.</strong></p></div></div></details><div class="concl"><p><strong>Both ε and β are automorphisms of Z.</strong></p></div></div></details><details class="card" id="group"><summary>Bonus: Aut(Z) as a group</summary><div class="cb"><p>Combine β with itself (do β, then β again), one change per line:</p><div class="chain"><div class="cl"><div class="lt">Line 1. Start with ββ applied to k.</div><div class="math">(ββ)(k)</div><div class="rs"><b>Reason:</b> this is the composition, applied to k.</div></div><div class="cl"><div class="lt">Line 2. Use the definition of composition.</div><div class="math">(ββ)(k) = β(β(k))</div><div class="rs"><b>Reason:</b> (αβ)(x) = α(β(x)).</div></div><div class="cl"><div class="lt">Line 3. Apply the inner β.</div><div class="math">β(β(k)) = β(−k)</div><div class="rs"><b>Reason:</b> definition of β.</div></div><div class="cl"><div class="lt">Line 4. Apply the outer β.</div><div class="math">β(−k) = −(−k)</div><div class="rs"><b>Reason:</b> definition of β.</div></div><div class="cl"><div class="lt">Line 5. Simplify.</div><div class="math">−(−k) = k</div><div class="rs"><b>Reason:</b> flipping the sign twice gets you back.</div></div><div class="cl"><div class="lt">Line 6. Put the lines together.</div><div class="math">(ββ)(k) = k</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><p>So ββ = ε. Aut(Z) = {ε, β} has two elements, and β undoes itself. That's the same pattern as Z₂ = {0, 1}, where 1 + 1 = 0. So <strong>Aut(Z) ≈ Z₂</strong>.</p></div></details></div>
+
+</body></html>

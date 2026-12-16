@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 19: the permutations fixing 1 and those fixing 2 are isomorphic</title><meta name="claude:search" content="A study page for one abstract algebra exercise from Chapter 6 on isomorphisms. It opens with a plain-words proof outline and a short proof, then a folded step-by-step learning proof with one change per line, reasons and try-this-first boxes. Like a tutor worksheet or worked solution."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style></head><body>
+<h1>Chapter 6, Problem 19</h1>
+<p class="lead">Let H = {β ∈ S₅ | β(1) = 1} and K = {β ∈ S₅ | β(2) = 2}. Prove that H is isomorphic to K. Is the same true if S₅ is replaced by Sₙ, where n ≥ 3? (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<div class="intro">
+<p><strong>This page starts with a short plan (an outline), then gives two versions of the same solution.</strong></p>
+<div class="twoproofs">
+<div class="tp tp2"><h3>Proof 1: short version, closer to what you&#x27;d turn in</h3>
+<p>The argument written briefly and formally, the way it would look on homework or an exam. Start here. Try to follow each line, and notice which ones you can explain to yourself and which ones you can&#x27;t.</p></div>
+<div class="tp tp1"><h3>Proof 2: step-by-step, for learning and understanding</h3>
+<p>The same argument as a long, tutor-style walk-through. It explains why every step is there, pairs every line of symbols with a plain-English reading, and checks each idea with a concrete example. Use it for any line of Proof 1 that doesn&#x27;t make sense yet.</p></div>
+</div>
+<p><strong>How to use the triangles (▸):</strong> The outline and Proof 1 start unfolded so you can read them right away. Everything else starts folded up. Tap a title with a triangle to unfold it, and tap it again to fold it back up.</p>
+<ul>
+<li>Read the outline first, so you know where the solution is going.</li>
+<li>Then read Proof 1.</li>
+<li>If a line in Proof 1 is unclear, find the matching section in Proof 2 and unfold just that part.</li>
+<li>Inside Proof 2, sections hold smaller parts (vocabulary words, checklist items, numbered steps) that unfold on their own. Open only what you need, and leave the rest folded.</li>
+</ul>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">In Proof 1, the reasons in square brackets, like [Theorem 2.3], name the earlier fact used at that exact step. Each one is explained in Proof 2, in a folded Detour box at the exact step where it is first needed: what it says, why it's true, and why we need it.</p>
+<p style="margin:.4rem 0 0;font-size:.92rem;color:#555">"Try this first" boxes are questions to think about before reading the answer under them.</p>
+<p class="refs"><strong>Book references:</strong> Chapter 5 (cycle notation; permutations compose right to left), the definition of the inner automorphism induced by a (Chapter 6, just before Example 11). All checked against the 8th edition.</p>
+</div>
+
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#outline">The plan: an outline of the proof</a></li>
+<li><a href="#proof1">Proof 1: short version, closer to what you&#x27;d turn in</a></li>
+<li><a href="#proof2">Proof 2: step-by-step, for learning and understanding</a><ol><li><a href="#given">Given and to prove</a></li><li><a href="#vocab">Vocabulary: our words and the official words</a></li><li><a href="#example">One example to hold onto: β = (234)</a></li><li><a href="#story">The story of the proof, before any symbols</a></li><li><a href="#item1">Item 1: φ sends H into K</a></li><li><a href="#item2">Item 2: one-to-one</a></li><li><a href="#item3">Item 3: onto</a></li><li><a href="#item4">Item 4: operation-preserving</a></li><li><a href="#sn">The second question: what about Sₙ for n ≥ 3?</a></li></ol></li>
+</ol></nav>
+
+<div class="part" id="outline"><div class="parthead"><h2>The plan: an outline of the proof</h2><p>A map of the whole proof in plain words. Proof 1 and Proof 2 below both follow these same steps, in this same order.</p></div><details class="card" open><summary>Outline: the main steps, in order</summary><div class="cb"><ol class="outline"><li>Goal: H is the set of rearrangements of {1, 2, 3, 4, 5} that leave 1 where it is, and K is the set that leave 2 where it is. Show H ≈ K, then answer the same question for Sₙ.</li><li>Idea: H and K are the same thing with the labels 1 and 2 swapped. So try φ(β) = (12)β(12): swap 1 and 2, do β, swap back.</li><li>Check φ sends H into K: follow the number 2 through (12)β(12) and see that it comes back to 2.</li><li>Check one-to-one (cancel the (12) on each end), onto (start from (12)γ(12)), and operation-preserving (slip (12)(12), which does nothing, into the middle).</li><li>So φ is an isomorphism and H ≈ K. Nothing used the number 5, so the same works in every Sₙ with n ≥ 3.</li></ol></div></details></div>
+<div class="part" id="proof1"><div class="parthead"><h2>Proof 1: short version, closer to what you&#x27;d turn in</h2>
+<p>Start here. This is about the length and style a grader expects. Proof 2 below explains every line of it.</p></div>
+<details class="card" open><summary>Short but complete proof</summary><div class="cb">
+<p><strong>Facts used</strong> (each one is explained in Proof 2, in a folded Detour box at the step where it is first needed):</p>
+<ul>
+<li>Theorem 2.2 (Cancellation): ab = ac ⇒ b = c,  and  ba = ca ⇒ b = c</li>
+<li>Theorem 2.3 (Uniqueness of Inverses): if ab = e (or ba = e), then b = a⁻¹</li>
+<li>Associativity (a group axiom): (ab)c = a(bc)</li>
+</ul>
+<p>Define φ: H → K by φ(β) = (12)β(12). (Since (12)(12) = ε, (12) is its own inverse  [Theorem 2.3], so φ is the inner automorphism φ<sub>(12)</sub> of S₅, restricted to H.)</p>
+<p><strong>φ maps H into K.</strong> If β(1) = 1, then φ(β)(2) = (12)(β((12)(2))) = (12)(β(1)) = (12)(1) = 2. So φ(β) ∈ K.</p>
+<p><strong>One-to-one.</strong> If (12)β(12) = (12)γ(12), then β = γ  [Theorem 2.2, Cancellation: cancel (12) on the left and on the right].</p>
+<p><strong>Onto.</strong> Given γ ∈ K, let β = (12)γ(12). Then β(1) = (12)(γ(2)) = (12)(2) = 1, so β ∈ H, and φ(β) = (12)(12)γ(12)(12) = εγε = γ  [associativity, then (12)(12) = ε].</p>
+<p><strong>Operation-preserving.</strong> φ(βγ) = (12)βγ(12) = (12)β(12)(12)γ(12) = φ(β)φ(γ)  [insert ε = (12)(12), then associativity].</p>
+<p>So H ≈ K. The same proof works word for word in Sₙ for every n ≥ 3 (all it uses is that (12) ∈ Sₙ and (12)(12) = ε), so the answer to the second question is yes. ∎</p>
+</div></details></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>Proof 2: step-by-step, for learning and understanding</h2>
+<p>The same argument as Proof 1, built up slowly like a tutor would. Unfold only the parts of Proof 1 you want explained. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given"><summary>Given and to prove</summary><div class="cb"><p><strong>Given:</strong></p>
+<ul>
+<li>S₅ is the group of all rearrangements (permutations) of {1, 2, 3, 4, 5}, composed right to left.</li>
+<li>H = {β ∈ S₅ | β(1) = 1}: the rearrangements that leave 1 where it is.</li>
+<li>K = {β ∈ S₅ | β(2) = 2}: the rearrangements that leave 2 where it is.</li>
+</ul><div class="read"><span>Read it as:</span> "H is the set of all β in S₅ such that β sends 1 to 1." The bar | means "such that."</div><p><strong>To prove:</strong> H ≈ K. Then answer: is the same true in Sₙ for n ≥ 3?</p><p><strong>Our answer:</strong> yes, H ≈ K, using the mapping φ(β) = (12)β(12). And yes, the same proof works in every Sₙ with n ≥ 3.</p><p><strong>The idea:</strong> H and K are the same thing with the labels 1 and 2 swapped. So the isomorphism should just swap those two labels.</p><div class="note"><div class="nt">Symbols you&#x27;ll see</div><p>∀ means "for all." ∃ means "there exists." ∈ means "is an element of." ⇒ means "implies." ≈ means "is isomorphic to," and ≉ means "is not isomorphic to." ∘ means "composed with," so (α∘β)(x) = α(β(x)), "do β, then α."</p></div></div></details><details class="card" id="vocab"><summary>Vocabulary: our words and the official words</summary><div class="cb"><details class="sub2"><summary>Permutations and cycle notation (a quick review)</summary><div class="sb"><p>(234) means 2 → 3, 3 → 4, 4 → 2, and every number not written stays put. (12) swaps 1 and 2. A product like (12)(234) is done <strong>right to left</strong>: first (234), then (12).</p><p>The do-nothing permutation is written ε. The undo of (12) is (12) itself, since swapping twice does nothing: (12)(12) = ε.</p></div></details><details class="sub2"><summary>Mapping ("bridge"), domain, codomain, image</summary><div class="sb"><p>A <strong>mapping</strong> (also called a function) φ: G → H is a rule that sends each element of G to exactly one element of H. Picture a <strong>bridge over a river</strong>: G sits on one bank (the <strong>domain</strong>, where elements start) and H on the other bank (the <strong>codomain</strong>, where they land). The element φ(a) where a lands is called the <strong>image</strong> of a ("where a lands").</p></div></details><details class="sub2"><summary>Isomorphism ("a perfect renaming"), ≈</summary><div class="sb"><p>An <strong>isomorphism</strong> from G to H is a mapping φ: G → H that is:</p><ol start="1">
+<li><strong>one-to-one (injective):</strong> no two different elements land in the same place.</li>
+<li><strong>onto (surjective):</strong> every element of H gets landed on.</li>
+<li><strong>operation-preserving:</strong> φ(ab) = φ(a)φ(b). Combining first and then crossing the bridge lands in the same place as crossing first and then combining.</li>
+</ol><p>If there is an isomorphism from G to H we write <strong>G ≈ H</strong> and say G and H are <strong>isomorphic</strong>. In plain words, H is just G with its elements renamed. We write G ≉ H when there is no isomorphism at all.</p></div></details><details class="sub2"><summary>Conjugating by (12) ("swap the labels 1 and 2")</summary><div class="sb"><div class="math">φ(β) = (12)β(12)</div><div class="read"><span>Read it as:</span> "swap 1 and 2, then do β, then swap 1 and 2 back."</div><p>This is the inner automorphism φ<sub>(12)</sub> of S₅ from the book, since (12)⁻¹ = (12). In cycle notation it has a very simple effect: it rewrites β with every 1 changed to 2 and every 2 changed to 1.</p></div></details></div></details><details class="card" id="example"><summary>One example to hold onto: β = (234)</summary><div class="cb"><p>β = (234) is in H: it moves 2, 3, 4 around but leaves 1 where it is.</p><div class="try"><div class="tt">Try this first</div><p>Compute φ((234)) = (12)(234)(12). Work right to left: first (234)(12), then put (12) in front. Does the answer leave 2 where it is?</p></div><div class="ans"><div class="at">Answer</div><ul>
+<li>φ((234)) = (12)(234)(12)  [definition of φ]</li>
+<li>(234)(12) = (1342)  [right to left: 1 → 2 → 3, 3 → 3 → 4, 4 → 4 → 2, 2 → 1 → 1, and 5 stays]</li>
+<li>so (12)(234)(12) = (12)(1342)  [associativity: we combined the right-hand pair first]</li>
+<li>(12)(1342) = (134)  [1 → 3 → 3, 3 → 4 → 4, 4 → 2 → 1, 2 → 1 → 2]</li>
+<li>so φ((234)) = (134)</li>
+</ul><p>(134) leaves 2 alone, so it is in K. And notice: (134) is just (234) with the 2 renamed as 1.</p></div><div class="note"><div class="nt">Following one number</div><p>Where does (134) send 2? Start with 2. The first (12) sends it to 1. Then (234) leaves 1 alone. Then the last (12) sends 1 back to 2. So 2 lands on 2. That's exactly the argument in Item 1 below, where we check that φ sends every element of H into K.</p></div></div></details><details class="card" id="story"><summary>The story of the proof, before any symbols</summary><div class="cb"><div class="story"><p>H is every rearrangement that keeps 1 in place, and K is every rearrangement that keeps 2 in place. They sound like the same kind of set with a different number singled out. If we just renamed 1 as 2 and 2 as 1, H would turn into K.</p><p>"Rename 1 and 2" has a formula: swap 1 and 2 with (12), do β, then swap them back with (12). That is φ(β) = (12)β(12). Our job is to check it passes the four checks for an isomorphism: φ sends H into K, φ is one-to-one, φ is onto, and φ is operation-preserving.</p><p>Each check comes down to one fact: swapping 1 and 2 twice does nothing, (12)(12) = ε. We'll use group rules along the way (crossing out matching pieces, moving parentheses, (12) being its own undo), and each one gets a Detour box at the moment we need it.</p></div></div></details><details class="card" id="item1"><summary>Item 1: φ sends H into K</summary><div class="cb"><div class="why"><b>Why we check this:</b> φ is supposed to be a bridge from H to K, so every element of H must land in K.</div><details class="step"><summary><span class="sn">1</span><span class="badge bd">Starting side: H</span><span class="st">Take any β in H.</span></summary><div class="sb"><div class="math">β(1) = 1</div><div class="read"><span>Read it as:</span> "β leaves 1 where it is."</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Follow the number 2 through φ(β) = (12)β(12), right to left.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> to show φ(β) is in K, we must show it sends 2 to 2.</div><div class="chain"><div class="cl"><div class="lt">Line 1. Start with where φ(β) sends 2.</div><div class="math">φ(β)(2)</div><div class="rs"><b>Reason:</b> where φ(β) sends the number 2.</div></div><div class="cl"><div class="lt">Line 2. Unpack φ(β).</div><div class="math">φ(β)(2) = (12)(β((12)(2)))</div><div class="rs"><b>Reason:</b> definition of φ: φ(β) = (12)β(12), and the rightmost permutation acts first.</div></div><div class="cl"><div class="lt">Line 3. Do the first swap.</div><div class="math">(12)(β((12)(2))) = (12)(β(1))</div><div class="rs"><b>Reason:</b> (12) sends 2 to 1.</div></div><div class="cl"><div class="lt">Line 4. Do β.</div><div class="math">(12)(β(1)) = (12)(1)</div><div class="rs"><b>Reason:</b> β is in H, so β leaves 1 where it is: β(1) = 1.</div></div><div class="cl"><div class="lt">Line 5. Do the last swap.</div><div class="math">(12)(1) = 2</div><div class="rs"><b>Reason:</b> (12) sends 1 to 2.</div></div><div class="cl"><div class="lt">Line 6. Put the lines together.</div><div class="math">φ(β)(2) = 2</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><div class="read"><span>Read it as:</span> "2 gets swapped to 1, β leaves 1 alone, and 1 gets swapped back to 2."</div></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bs">Landing side: K</span><span class="st">So φ(β) is in K.</span></summary><div class="sb"><p>Also, φ(β) is a product of permutations of {1, ..., 5}, so it's in S₅.</p></div></details><div class="concl"><p><strong>φ is a function from H to K.</strong></p></div></div></details><details class="card" id="item2"><summary>Item 2: one-to-one</summary><div class="cb"><div class="formal"><div class="ft">The formal definition</div><p>For all β, γ in H, φ(β) = φ(γ) implies β = γ.</p><div class="read"><span>Read it as:</span> "two elements of H that land on the same element of K were the same to begin with."</div></div><details class="step"><summary><span class="sn">1</span><span class="badge bp">Crossing φ</span><span class="st">Suppose they land in the same place.</span></summary><div class="sb"><div class="math">(12)β(12) = (12)γ(12)</div></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bd">Starting side: H</span><span class="st">Cancel (12) on both ends.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> we want β = γ, so we need to strip off the outer (12)'s. Theorem 2.2 (Cancellation) lets us cross out the same element on the same side of both sides.</div><details class="detour"><summary>Detour: Cancellation</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We have (12)β(12) = (12)γ(12) and we want β = γ. To get there we need to cross out the matching (12) on each end, and Cancellation is the rule that says we are allowed to.</div><div class="formal"><div class="ft">What it says</div><div class="math">ab = ac ⇒ b = c,  and  ba = ca ⇒ b = c</div><div class="read"><span>Read it as:</span> "if the same element sits on the same side of both products, you can cross it out."</div></div><p><strong>Where it comes from:</strong> Theorem 2.2 (Cancellation).</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Start: ab = ac.</li>
+<li>Combine both sides with a⁻¹ on the left: a⁻¹(ab) = a⁻¹(ac). (Doing the same thing to both sides keeps them equal.)</li>
+<li>Regroup: (a⁻¹a)b = (a⁻¹a)c. (Associativity.)</li>
+<li>Replace a⁻¹a with e: eb = ec. (Definition of inverse.)</li>
+<li>Remove e: b = c. (e is the identity.)</li>
+<li>The other side, ba = ca, works the same way with a⁻¹ on the right.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><div class="chain"><div class="cl"><div class="math">β(12) = γ(12)</div><div class="rs"><b>Reason:</b> Theorem 2.2 (Cancellation): cross out the (12) on the left of both sides.</div></div><div class="cl"><div class="math">β = γ</div><div class="rs"><b>Reason:</b> Theorem 2.2 (Cancellation) again: cross out the (12) on the right of both sides.</div></div></div></div></details><div class="concl"><p><strong>φ is one-to-one.</strong></p></div></div></details><details class="card" id="item3"><summary>Item 3: onto</summary><div class="cb"><div class="formal"><div class="ft">The formal definition</div><p>For every γ in K, there is some β in H with φ(β) = γ.</p><div class="read"><span>Read it as:</span> "every element of K gets landed on."</div></div><details class="step"><summary><span class="sn">1</span><span class="badge bs">Landing side: K</span><span class="st">Pick any γ in K, so γ(2) = 2.</span></summary><div class="sb"></div></details><details class="step"><summary><span class="sn">2</span><span class="badge bd">Starting side: H</span><span class="st">Choose β = (12)γ(12).</span></summary><div class="sb"><div class="why"><b>Why this choice:</b> to undo the label swap, swap the labels again. Swapping twice gets us back.</div><details class="detour"><summary>Detour: Uniqueness of inverses</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We are about to undo the label swap by swapping again, which uses that (12) is its own undo. Since (12)(12) = ε and a group element has only one undo, (12)⁻¹ = (12). That is also why the book counts (12)β(12) as an inner automorphism, a sandwich (12)β(12)⁻¹.</div><div class="formal"><div class="ft">What it says</div><div class="math">if ab = e (or ba = e), then b = a⁻¹</div><div class="read"><span>Read it as:</span> "each element has only one undo, so anything that undoes a must be a⁻¹."</div></div><p><strong>Where it comes from:</strong> Theorem 2.3 (Uniqueness of Inverses). (The book states it with ab = ba = e; in a group, either one of the two equations is already enough, because ab = e = aa⁻¹ gives b = a⁻¹ by cancellation.)</p><p><strong>Why it's true:</strong></p>
+<ul>
+<li>Suppose b and c both undo a.</li>
+<li>Then ab = e. (b undoes a.)</li>
+<li>And ac = e. (c undoes a.)</li>
+<li>So ab = ac. (Both equal e.)</li>
+<li>So b = c. (Theorem 2.2, Cancellation: cross out a on the left.)</li>
+<li>So a has only one undo.</li>
+</ul><div class="back">↩ Back to the main argument, right where we left off.</div></div></details><p>Is β in H? Follow 1: (12) sends 1 to 2, γ leaves 2 alone, (12) sends 2 back to 1. So β(1) = 1. Yes.</p></div></details><details class="step"><summary><span class="sn">3</span><span class="badge bp">Crossing φ</span><span class="st">Check where β lands.</span></summary><div class="sb"><div class="chain"><div class="cl"><div class="lt">Line 1. Start with where β lands.</div><div class="math">φ(β)</div><div class="rs"><b>Reason:</b> where our chosen β lands.</div></div><div class="cl"><div class="lt">Line 2. Apply φ.</div><div class="math">φ(β) = (12)β(12)</div><div class="rs"><b>Reason:</b> definition of φ.</div></div><div class="cl"><div class="lt">Line 3. Put in our β.</div><div class="math">(12)β(12) = (12)(12)γ(12)(12)</div><div class="rs"><b>Reason:</b> in Step 2 we chose β = (12)γ(12).</div></div><div class="cl"><div class="lt">Line 4. Group the swaps in pairs.</div><div class="math">(12)(12)γ(12)(12) = ((12)(12))γ((12)(12))</div><div class="rs"><b>Reason:</b> associativity. The order stays the same.</div><details class="detour"><summary>Detour: Associativity</summary><div class="sb"><div class="why"><b>Why we stop here:</b> We are about to regroup (12)(12)γ(12)(12) as ((12)(12))γ((12)(12)). Associativity is the group rule that lets us move parentheses as long as the order stays the same.</div><div class="formal"><div class="ft">What it says</div><div class="math">(ab)c = a(bc)</div><div class="read"><span>Read it as:</span> "when combining three elements in a row, you may combine either pair first, as long as the order stays the same."</div></div><p><strong>Where it comes from:</strong> one of the four group axioms (Chapter 2). For mappings, composition is associative because (αβ)γ and α(βγ) both mean "do γ, then β, then α."</p><p><strong>Why it's true:</strong> It is part of the definition of a group, so every group has it.</p><div class="back">↩ Back to the main argument, right where we left off.</div></div></details></div><div class="cl"><div class="lt">Line 5. Replace each (12)(12) with ε.</div><div class="math">((12)(12))γ((12)(12)) = εγε</div><div class="rs"><b>Reason:</b> swapping 1 and 2 twice does nothing.</div></div><div class="cl"><div class="lt">Line 6. Remove the ε's.</div><div class="math">εγε = γ</div><div class="rs"><b>Reason:</b> ε is the identity.</div></div><div class="cl"><div class="lt">Line 7. Put the lines together.</div><div class="math">φ(β) = γ</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div><div class="read"><span>Read it as:</span> "swapping twice on each side does nothing, leaving γ."</div></div></details><div class="note"><div class="nt">Concrete check</div><p>To land on γ = (134) in K, start from β = (12)(134)(12).</p></div><ul>
+<li>(134)(12) = (1234)  [right to left: 1 → 2 → 2, 2 → 1 → 3, 3 → 3 → 4, 4 → 4 → 1]</li>
+<li>(12)(1234) = (234)  [1 → 2 → 1, 2 → 3 → 3, 3 → 4 → 4, 4 → 1 → 2]</li>
+<li>so β = (234). That's the example near the top of the page (φ((234)) = (134)), run backward.</li>
+</ul><div class="concl"><p><strong>φ is onto.</strong></p></div></div></details><details class="card" id="item4"><summary>Item 4: operation-preserving</summary><div class="cb"><div class="formal"><div class="ft">The formal definition</div><p>For all β, γ in H, φ(βγ) = φ(β)φ(γ).</p><div class="read"><span>Read it as:</span> "combine first and then swap labels, or swap labels first and then combine: same result."</div></div><div class="note"><div class="nt">Both sides use the same operation</div><p>H and K both use composition of permutations, the operation of S₅.</p></div><details class="step"><summary><span class="sn">1</span><span class="badge bp">Crossing φ</span><span class="st">Slip a do-nothing into the middle.</span></summary><div class="sb"><div class="why"><b>Why this step:</b> we want to split (12)βγ(12) into a piece for β and a piece for γ. Since (12)(12) = ε does nothing, we can insert it between β and γ.</div><div class="chain"><div class="cl"><div class="lt">Line 1. Start with combining first, then crossing.</div><div class="math">φ(βγ)</div><div class="rs"><b>Reason:</b> combine first, then cross.</div></div><div class="cl"><div class="lt">Line 2. Apply φ.</div><div class="math">φ(βγ) = (12)βγ(12)</div><div class="rs"><b>Reason:</b> definition of φ, with βγ in place of β.</div></div><div class="cl"><div class="lt">Line 3. Slip in ε between β and γ.</div><div class="math">(12)βγ(12) = (12)βεγ(12)</div><div class="rs"><b>Reason:</b> ε is the identity, so inserting it changes nothing.</div></div><div class="cl"><div class="lt">Line 4. Write ε as (12)(12).</div><div class="math">(12)βεγ(12) = (12)β(12)(12)γ(12)</div><div class="rs"><b>Reason:</b> swapping twice does nothing: (12)(12) = ε.</div></div><div class="cl"><div class="lt">Line 5. Group into two pieces.</div><div class="math">(12)β(12)(12)γ(12) = ((12)β(12))((12)γ(12))</div><div class="rs"><b>Reason:</b> associativity. The order stays the same.</div></div><div class="cl"><div class="lt">Line 6. Recognize φ(β) and φ(γ).</div><div class="math">((12)β(12))((12)γ(12)) = φ(β)φ(γ)</div><div class="rs"><b>Reason:</b> definition of φ.</div></div><div class="cl"><div class="lt">Line 7. Put the lines together.</div><div class="math">φ(βγ) = φ(β)φ(γ)</div><div class="rs"><b>Reason:</b> each line equals the one before it, so the first expression equals the last.</div></div></div></div></details><div class="note"><div class="nt">Concrete check</div><p>Take β = (234) and γ = (35), both in H.</p></div><p>Left side, combine first:</p>
+<ul>
+<li>βγ = (234)(35) = (2354)  [right to left: 2 → 2 → 3, 3 → 5 → 5, 5 → 3 → 4, 4 → 4 → 2]</li>
+<li>φ((2354)) = (1354)  [rename 2 as 1, as φ does; you can check (12)(2354)(12) = (1354) the same way as in the example near the top of the page, where we worked out (12)(234)(12)]</li>
+</ul><p>Right side, cross first:</p>
+<ul>
+<li>φ((234)) = (134)  [worked out in the example near the top of the page]</li>
+<li>φ((35)) = (35)  [(35) doesn't involve 1 or 2, so renaming changes nothing]</li>
+<li>(134)(35) = (1354)  [right to left: 1 → 1 → 3, 3 → 5 → 5, 5 → 3 → 4, 4 → 4 → 1]</li>
+</ul><p>Both sides are (1354). They match.</p><div class="concl"><p><strong>φ is operation-preserving.</strong> So φ is an isomorphism, and <strong>H ≈ K</strong>.</p></div></div></details><details class="card" id="sn"><summary>The second question: what about Sₙ for n ≥ 3?</summary><div class="cb"><p>Yes, the same is true. Let H = {β ∈ Sₙ | β(1) = 1} and K = {β ∈ Sₙ | β(2) = 2}.</p><p>Nothing in the four checks (φ sends H into K, φ is one-to-one, φ is onto, φ is operation-preserving) used the number 5. Every step only used two facts: (12) is in Sₙ, and (12)(12) = ε. Both are true for every n ≥ 2. So φ(β) = (12)β(12) is an isomorphism from H to K in every Sₙ with n ≥ 3.</p><div class="note"><div class="nt">A bonus fact</div><p>Each of H and K is really a copy of Sₙ₋₁: rearranging the n − 1 numbers that are allowed to move. In S₅, H and K each have 4! = 24 elements.</p></div></div></details></div>
+
+</body></html>
