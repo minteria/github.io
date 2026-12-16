@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 7: S₄ is not isomorphic to D₁₂</title><style>
+body{font-family:Georgia,'Times New Roman',serif;max-width:46rem;margin:2rem auto;padding:0 1.2rem;line-height:1.6;color:#1f2328;background:#fff}
+h1{font-size:1.6rem;margin-bottom:.2rem} h2{font-size:1.25rem;margin-top:2.2rem;border-bottom:1px solid #ddd;padding-bottom:.3rem}
+.sub{color:#666;margin-top:0}
+.msg{border:1px solid #e3e3e3;border-radius:10px;padding:.6rem 1rem;margin:1rem 0}
+.user{background:#f3f7ff;border-color:#c9d8f5} .claude{background:#fafafa}
+.who{font-family:system-ui,sans-serif;font-size:.85rem;font-weight:600;color:#555;margin-bottom:.2rem}
+.who span{font-weight:400;color:#888;margin-left:.5rem}
+.proof{border-left:4px solid #8a9bb8;padding:.2rem 1rem;margin:1rem 0;background:#f8f9fb}
+li{margin:.2rem 0}
+</style></head>
+<body><h1>Chapter 6, Problem 7: S₄ is not isomorphic to D₁₂</h1><p class="sub">Full and short proofs</p>
+<h2>Problem 7</h2>
+<p>Prove that S₄ is not isomorphic to D₁₂. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 6)</p>
+<h2>Full proof (beginner-friendly)</h2>
+<div class="proof"><p><strong>Given:</strong></p>
+<ul>
+<li>S₄: all 24 ways to rearrange the objects 1, 2, 3, 4. Its "do nothing" is ε.</li>
+<li>D₁₂: all 24 symmetries of a regular 12-sided polygon (12 rotations and 12 flips). Its "do nothing" is R₀.</li>
+</ul>
+<p><strong>To prove:</strong> S₄ and D₁₂ are not isomorphic. That means no isomorphism exists between them.</p>
+<p><strong>Definitions we'll use</strong></p>
+<p>An isomorphism φ: D₁₂ → S₄ is a "dictionary" that gives every element of D₁₂ a partner in S₄ and follows three rules:</p>
+<ul>
+<li><strong>One-to-one:</strong> different elements get different partners. If φ(a) = φ(b), then a = b.</li>
+<li><strong>Onto:</strong> every element of S₄ is someone's partner.</li>
+<li><strong>Operation-preserving:</strong> φ(a·b) = φ(a)·φ(b). Read it as: "combine first, then translate" gives the same answer as "translate first, then combine."</li>
+</ul>
+<p>The <strong>order</strong> of an element is the smallest positive number of repeats that gets you back to "do nothing."</p>
+<p><strong>Step 0: Which direction to check</strong></p>
+<p>"Not isomorphic" means there's no dictionary in either direction. In #6 we proved that if φ: S₄ → D₁₂ is an isomorphism, then its reverse lookup φ⁻¹: D₁₂ → S₄ is one too. So if we show there's no isomorphism from D₁₂ to S₄, there can't be one from S₄ to D₁₂ either. From here on we only check D₁₂ → S₄.</p>
+<p><strong>Step 1: R₃₀ has order 12</strong></p>
+<p>Each repeat of R₃₀ turns the polygon 30° more. So k repeats make a turn of 30k degrees.</p>
+<p>R₃₀ᵏ = R₃₀ₖ</p>
+<p>Read it as: "doing R₃₀ k times is the turn by 30·k degrees."</p>
+<p>The polygon is back where it started only when the turn is a full circle, 360°.</p>
+<ul>
+<li>For k = 1, 2, …, 11, the turn 30k is somewhere from 30° to 330°. That isn't a full circle, so R₃₀ᵏ ≠ R₀.</li>
+<li>For k = 12, the turn is 30·12 = 360°, so R₃₀¹² = R₀.</li>
+</ul>
+<p>So 12 is the smallest number of repeats that gets R₃₀ home: |R₃₀| = 12.</p>
+<p>Read it as: "the order of R₃₀ is 12."</p>
+<p><strong>Step 2: Every element of S₄ has order 1, 2, 3 or 4</strong></p>
+<p>Every element of S₄ has one of five cycle shapes. Those are the ways to break the 4 objects into loops: 1+1+1+1, 2+1+1, 2+2, 3+1 and 4.</p>
+<ol start="1">
+<li><strong>ε (nothing moves).</strong> It's already home, so |ε| = 1.</li>
+<li><strong>One swap, like (12).</strong> Doing it twice swaps 1 and 2 back. (12)² = ε and (12) ≠ ε, so |(12)| = 2.</li>
+<li><strong>Two separate swaps, like (12)(34).</strong> The two swaps touch different objects, so they don't interfere with each other. Doing the whole thing twice undoes both swaps: ((12)(34))² = (12)²(34)² = ε·ε = ε. It isn't ε itself, so |(12)(34)| = 2.</li>
+<li><strong>A 3-cycle, like (123).</strong> It moves 1→2→3→1. (123)² = (132) ≠ ε and (123)³ = ε, so |(123)| = 3.</li>
+<li><strong>A 4-cycle, like (1234).</strong> It moves 1→2→3→4→1. (1234)² = (13)(24) ≠ ε, (1234)³ = (1432) ≠ ε and (1234)⁴ = ε, so |(1234)| = 4.</li>
+</ol>
+<p>Every other element has the same shape as one of these, just with different labels, so it has the same order.</p>
+<p>Conclusion: no element of S₄ has order 12.</p>
+<p><strong>Step 3: Suppose an isomorphism exists</strong></p>
+<p>We'll assume the opposite of what we want and show it leads to something impossible. That's proof by contradiction.</p>
+<p>Suppose φ: D₁₂ → S₄ is an isomorphism. R₃₀ has some partner in S₄. Call it φ(R₃₀). It's one of the 24 permutations; we just don't know which one.</p>
+<p><strong>Step 4: Do-nothing translates to do-nothing</strong></p>
+<p>R₀ done twice is still R₀, so R₀ = R₀·R₀. Translate both sides and use operation-preserving:</p>
+<p>φ(R₀) = φ(R₀·R₀) = φ(R₀)·φ(R₀)</p>
+<p>Read it as: "R₀'s partner equals R₀'s partner combined with itself."</p>
+<p>Now "undo" one copy of φ(R₀) on each side, by combining both sides with its inverse:</p>
+<p>ε = φ(R₀)</p>
+<p>Read it as: "R₀'s partner is ε." Do-nothing translates to do-nothing.</p>
+<p><strong>Step 5: Repeats translate to repeats</strong></p>
+<p>Use operation-preserving one repeat at a time:</p>
+<ul>
+<li>φ(R₃₀²) = φ(R₃₀·R₃₀) = φ(R₃₀)·φ(R₃₀) = φ(R₃₀)²</li>
+<li>φ(R₃₀³) = φ(R₃₀²·R₃₀) = φ(R₃₀)²·φ(R₃₀) = φ(R₃₀)³</li>
+<li>Continuing the same way: φ(R₃₀ᵏ) = φ(R₃₀)ᵏ for every k = 1, 2, 3, …</li>
+</ul>
+<p>Read it as: "the partner of R₃₀ done k times equals R₃₀'s partner done k times."</p>
+<p><strong>Step 6: R₃₀'s partner has order 12</strong></p>
+<p>First, its partner gets home after 12 repeats:</p>
+<p>φ(R₃₀)¹² = φ(R₃₀¹²) = φ(R₀) = ε</p>
+<p>Read it left to right: "R₃₀'s partner done 12 times equals the partner of R₃₀ done 12 times (Step 5), which is the partner of R₀ (Step 1), which is ε (Step 4)."</p>
+<p>Second, it can't get home sooner. Suppose it did, for some k between 1 and 11:</p>
+<p>φ(R₃₀)ᵏ = ε</p>
+<p>Then:</p>
+<p>φ(R₃₀ᵏ) = φ(R₃₀)ᵏ = ε = φ(R₀)</p>
+<p>Read it as: "R₃₀ᵏ and R₀ would have the same partner, ε" (using Steps 5 and 4).</p>
+<p>One-to-one then forces R₃₀ᵏ = R₀. But Step 1 showed R₃₀ᵏ ≠ R₀ for every k from 1 to 11. That's impossible, so R₃₀'s partner can't get home before 12 repeats.</p>
+<p>Putting both parts together:</p>
+<p>|φ(R₃₀)| = 12</p>
+<p>Read it as: "the order of R₃₀'s partner is 12."</p>
+<p><strong>Step 7: The contradiction</strong></p>
+<p>Step 6 says φ(R₃₀) is an element of S₄ with order 12. Step 2 says no element of S₄ has order 12. Both can't be true. The only thing we assumed was that φ is an isomorphism, so that assumption must be false.</p>
+<p><strong>Conclusion:</strong> no isomorphism from D₁₂ to S₄ exists. By Step 0, there isn't one from S₄ to D₁₂ either. So S₄ is not isomorphic to D₁₂. ∎</p>
+<p><strong>The whole proof in one sentence:</strong> an isomorphism has to match R₃₀, which takes 12 repeats to get home, with an element of S₄ that also takes exactly 12, and S₄ has no such element.</p></div>
+<h2>Short proof</h2>
+<div class="proof"><p><strong>Proof.</strong> Both groups have 24 elements, so size alone doesn't decide it. In D₁₂, the rotation R₃₀ has order 12, since R₃₀ᵏ = R₃₀ₖ is not R₀ for k = 1, …, 11 and R₃₀¹² = R₃₆₀ = R₀. In S₄, every element is a product of disjoint cycles whose lengths add up to 4, so it is ε, a 2-cycle, a product of two disjoint 2-cycles, a 3-cycle or a 4-cycle. By Theorem 5.3, its order is the lcm of its cycle lengths, which is 1, 2, 2, 3 or 4. So S₄ has no element of order 12. By Theorem 6.2, an isomorphism keeps the order of each element, so an isomorphism D₁₂ → S₄ would send R₃₀ to an element of order 12 in S₄. No such element exists, so S₄ and D₁₂ are not isomorphic. ∎</p></div>
+
+</body></html>
